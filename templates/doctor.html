@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="uz" class="h-full bg-slate-950">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shifokor Ish Stoli — CEREBRO MED UMARBEK</title>
+    <!-- TailwindCSS v3.4 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/i18n.js"></script>
+</head>
+<body class="min-h-full bg-[#080d1a] text-slate-100 flex flex-col font-sans">
+
+    <!-- Top Navigation Bar -->
+    <header class="glass-nav px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between border-b border-slate-800 sticky top-0 z-40 gap-3">
+        <div class="flex items-center space-x-3">
+            <a href="/" class="flex items-center space-x-2.5 text-cyan-400 hover:text-cyan-300 font-bold transition">
+                <span class="text-2xl">🧠</span>
+                <div>
+                    <span class="text-base font-black text-white tracking-wide">CEREBRO MED</span>
+                    <span class="text-[10px] block text-cyan-400 font-bold uppercase tracking-wider">Shifokor Ish Stoli</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="flex items-center space-x-2 sm:space-x-3">
+            <!-- Doctor Profile Badge & Logout -->
+            <div id="doctor-header-auth-badge" class="hidden flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-cyan-950/80 border border-cyan-500/40 text-xs font-bold text-white shadow-sm">
+                <span class="text-base">👨‍⚕️</span>
+                <span id="header-doctor-name" class="text-cyan-300">--</span>
+                <span id="header-doctor-room" class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-900 border border-cyan-600 text-cyan-200 font-mono">--</span>
+            </div>
+
+            <button type="button" id="btn-doctor-logout" onclick="doctorLogout()" class="hidden px-3 py-1.5 bg-rose-950/80 hover:bg-rose-900 border border-rose-800 text-rose-300 rounded-xl text-xs font-bold transition flex items-center space-x-1" title="Kabinetdan chiqish">
+                <span>🚪</span>
+                <span>Chiqish</span>
+            </button>
+
+            <!-- Language Dropdown: UZB, ЎЗБ, RUS, ENG -->
+            <div class="relative inline-block text-left lang-dropdown-container">
+                <button type="button" class="lang-dropdown-btn flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-cyan-300 border border-slate-700/80 text-xs font-black transition shadow focus:outline-none">
+                    <span class="lang-current-label">UZB</span>
+                    <svg class="w-3 h-3 text-slate-400 transition-transform duration-200 lang-dropdown-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div class="lang-dropdown-menu hidden absolute right-0 mt-1.5 w-24 rounded-xl bg-[#0b1328]/95 border border-cyan-500/30 shadow-2xl backdrop-blur-xl py-1 z-50 divide-y divide-slate-800/60">
+                    <button type="button" class="lang-option-btn w-full px-3 py-1.5 text-center text-xs font-black hover:bg-slate-800 text-white transition tracking-wider" data-lang="uz">UZB</button>
+                    <button type="button" class="lang-option-btn w-full px-3 py-1.5 text-center text-xs font-black hover:bg-slate-800 text-slate-300 hover:text-white transition tracking-wider" data-lang="kr">ЎЗБ</button>
+                    <button type="button" class="lang-option-btn w-full px-3 py-1.5 text-center text-xs font-black hover:bg-slate-800 text-slate-300 hover:text-white transition tracking-wider" data-lang="ru">RUS</button>
+                    <button type="button" class="lang-option-btn w-full px-3 py-1.5 text-center text-xs font-black hover:bg-slate-800 text-slate-300 hover:text-white transition tracking-wider" data-lang="en">ENG</button>
+                </div>
+            </div>
+
+            <a href="/tv" target="_blank" class="px-3 py-1.5 bg-blue-950 text-blue-300 border border-blue-800 hover:bg-blue-900 rounded-xl text-xs font-semibold flex items-center space-x-1 transition">
+                <span>📺</span>
+                <span data-i18n="nav_tv">Tablo</span>
+            </a>
+
+            <a href="/admin" target="_blank" class="px-3 py-1.5 bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-800/80 rounded-xl text-xs font-semibold flex items-center space-x-1 transition" title="Qabul Bo'limi (qabul / 12345)">
+                <span>🏢</span>
+                <span>Qabulxona</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- DOCTOR LOGIN / CABINET SELECTION OVERLAY -->
+    <div id="doctor-login-overlay" class="fixed inset-0 z-50 bg-[#070b14] flex items-center justify-center p-4">
+        <div class="glass-panel-glow max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-cyan-500/40 relative overflow-hidden shadow-2xl bg-[#091122]">
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-cyan-600 to-blue-600 p-0.5 shadow-lg shadow-cyan-500/20 mb-3">
+                    <div class="w-full h-full bg-[#0a0f1d] rounded-2xl flex items-center justify-center text-3xl">
+                        🩺
+                    </div>
+                </div>
+                <h2 class="text-2xl font-black text-white">Shifokor Ish Stoli</h2>
+                <p class="text-xs text-cyan-400 font-semibold tracking-wider uppercase mt-1">CEREBRO MED UMARBEK XK</p>
+                <p class="text-xs text-slate-400 mt-1.5">O'z kabinetingizni tanlang va parolni kiriting</p>
+                <div class="mt-2 inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-[11px] text-emerald-300 font-bold">
+                    <span>🔒</span>
+                    <span>Maxfiylik: Har bir shifokor faqat o'z navbatini ko'radi</span>
+                </div>
+            </div>
+
+            <!-- Doctor Profile Cards (Quick Selection) -->
+            <div class="grid grid-cols-1 gap-2.5 mt-5" id="login-doctor-cards">
+                <!-- Populated dynamically: Dr. Umarbek, Dr. Nilufar, Dr. Jasur -->
+            </div>
+
+            <form id="doctor-login-form" onsubmit="handleDoctorCabinetLogin(event); return false;" class="mt-5 space-y-4">
+                <input type="hidden" id="selected-doctor-id" value="1">
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Kabinet Paroli</label>
+                    <input type="password" id="doctor-cabinet-password" required placeholder="123" value="123" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500 font-mono text-sm font-bold">
+                </div>
+
+                <div id="doctor-login-error" class="text-xs text-rose-400 font-medium hidden text-center">
+                    Parol noto'g'ri! (Standart: 123)
+                </div>
+
+                <button type="submit" id="btn-doctor-cabinet-submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-extrabold text-sm shadow-lg shadow-cyan-600/30 transition active:scale-98 flex items-center justify-center space-x-2 cursor-pointer">
+                    <span>🚀</span>
+                    <span>Kabinetga Kirish</span>
+                </button>
+            </form>
+
+            <div class="mt-5 text-center flex justify-between text-xs text-slate-500">
+                <a href="/admin" class="hover:text-amber-400 transition">🏢 Qabulxonaga o'tish</a>
+                <a href="/" class="hover:text-slate-300 transition">&larr; Asosiy sayt</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DOCTOR WORKSPACE -->
+    <main id="doctor-main-app" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6 hidden">
+
+        <!-- ACTIVE DOCTOR ROOM BANNER (Shaxsiy Xona Navbati) -->
+        <div class="glass-panel-glow rounded-3xl p-4 sm:p-5 border border-cyan-500/30 bg-[#0a1224]/95 shadow-xl flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-600 to-blue-600 p-0.5 shadow-lg shadow-cyan-500/30 flex items-center justify-center text-2xl">
+                    🩺
+                </div>
+                <div>
+                    <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                        <span id="active-doctor-fullname">--</span>
+                        <span id="active-doctor-room" class="px-2.5 py-0.5 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 font-mono text-xs">--</span>
+                    </h2>
+                    <p id="active-doctor-specialty" class="text-xs text-cyan-300">--</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-emerald-300">
+                <span>🔒</span>
+                <span>Shaxsiy Xona Rejimi (Boshqa shifokorlar navbati berkitilgan)</span>
+            </div>
+        </div>
+
+        <!-- STATUS PILLS & END-OF-DAY REVENUE STATS RIBBON -->
+        <div class="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5 rounded-3xl bg-[#0c1427]/95 border border-cyan-500/30 shadow-2xl backdrop-blur-xl">
+            <!-- Left: Dedicated Queue Status Pills (Kutayotganlar & Jarayonda) -->
+            <div class="flex items-center gap-3">
+                <div class="px-5 sm:px-6 py-2.5 sm:py-3 rounded-[22px] text-sm sm:text-base font-black flex items-center space-x-2.5 bg-[#008ca5] hover:bg-[#009bb8] text-white shadow-[0_8px_24px_rgba(0,140,165,0.35)] transition cursor-default">
+                    <span class="text-base sm:text-lg">⏳</span>
+                    <span>Kutayotganlar</span>
+                    <span id="stat-waiting-pill" class="ml-1 w-7 h-7 rounded-full bg-[#072435] text-cyan-300 flex items-center justify-center font-black text-xs font-mono shadow-inner">0</span>
+                </div>
+                <div class="px-5 sm:px-6 py-2.5 sm:py-3 rounded-[22px] text-sm sm:text-base font-black flex items-center space-x-2.5 bg-[#0c1629]/90 border border-slate-800/90 hover:border-slate-700 text-white transition cursor-default">
+                    <span class="text-base sm:text-lg">🩺</span>
+                    <span>Jarayonda</span>
+                    <span id="stat-serving-pill" class="ml-1 w-7 h-7 rounded-full bg-[#111c2e] text-amber-400 flex items-center justify-center font-black text-xs font-mono shadow-inner">0</span>
+                </div>
+            </div>
+
+            <!-- Right: End-of-Day Daily Patient Count & Total Revenue -->
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm">
+                    <span class="text-slate-400">Bugun qabul qilingan:</span>
+                    <span class="font-mono font-black text-emerald-400"><span id="doc-completed-count">0</span> ta</span>
+                </div>
+                <div class="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm">
+                    <span class="text-slate-400">Jami tushum:</span>
+                    <span class="font-mono font-black text-cyan-300"><span id="doc-today-revenue">0</span> so'm</span>
+                </div>
+                <button type="button" onclick="openDoctorReportModal()" class="px-4 py-2 rounded-xl bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 hover:text-white text-xs sm:text-sm font-black transition flex items-center space-x-1.5 shadow-md shadow-cyan-950/50">
+                    <span>📋</span>
+                    <span>Bugungi Hisobot</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- SECTION 1: HOZIR QABULDAGI BEMOR VA KEYINGI CHAQIRISH BOSHQARUVI -->
+        <div class="glass-panel-glow rounded-3xl p-5 sm:p-7 border border-blue-500/40 bg-gradient-to-r from-blue-950/90 via-[#0a1224]/95 to-cyan-950/90 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="text-xs uppercase font-extrabold tracking-widest px-3 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded-full flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Hozir Ko'rikdagi Bemor</span>
+                    </span>
+                    <span id="active-source-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+                    <span id="active-payment-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+                </div>
+                <div class="text-xs text-slate-400">
+                    <span>O'rtacha qabul me'yori:</span>
+                    <span id="doc-avg-stat" class="font-bold text-cyan-400 ml-1">10.0 daqiqa</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-4">
+                <!-- Patient info -->
+                <div class="lg:col-span-5 flex items-baseline space-x-4">
+                    <span id="active-queue-num" class="text-5xl sm:text-6xl font-black font-mono text-cyan-400">
+                        № --
+                    </span>
+                    <div>
+                        <h2 id="active-patient-name" class="text-xl sm:text-2xl font-black text-white">
+                            Bemor qabulda emas
+                        </h2>
+                        <p id="active-patient-phone" class="text-slate-400 text-xs sm:text-sm mt-0.5 font-mono">
+                            Telefon: --
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chronometer Stopwatch -->
+                <div class="lg:col-span-3 bg-slate-900/90 rounded-2xl p-3 sm:p-4 border border-slate-800 flex items-center justify-between">
+                    <div>
+                        <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Qabul Xronometraji</div>
+                        <div class="text-[11px] text-slate-500">Davomiylik</div>
+                    </div>
+                    <div class="flex items-baseline space-x-1.5">
+                        <span id="stopwatch-timer" class="text-3xl sm:text-4xl font-black font-mono text-cyan-300">
+                            00:00
+                        </span>
+                        <span class="text-slate-500 font-mono text-sm" id="stopwatch-limit">
+                            / 10:00
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="lg:col-span-4 flex flex-wrap gap-2">
+                    <button onclick="doctorCallNextAuto()" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-sm shadow-xl shadow-emerald-500/30 transition transform hover:scale-102 active:scale-98 flex items-center justify-center space-x-2" title="Navbatdagi keyingi bemorni chaqirish (agar hozirgi bemor kelmagan bo'lsa, u '1 marta chaqirilgan' deb tabloda saqlanadi)">
+                        <span class="text-lg">📢</span>
+                        <span>KEYINGI BEMORNI CHAQIRISH (1 Jonli / 1 Onlayn)</span>
+                    </button>
+                    <div class="grid grid-cols-4 gap-2 w-full">
+                        <button onclick="doctorRecallActive()" class="py-2 px-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-xs transition flex items-center justify-center space-x-1" title="Zalda turgan bemorni qaytadan ovozli chaqirish">
+                            <span>🔁</span>
+                            <span>Qayta</span>
+                        </button>
+                        <button onclick="doctorSkipAbsentActive()" class="py-2 px-2 bg-amber-950/80 hover:bg-amber-900 border border-amber-600/80 text-amber-300 font-bold rounded-xl text-xs transition flex items-center justify-center space-x-1 shadow-sm" title="Bemor yo'q bo'lsa (kelmagan bo'lsa): o'chib ketmaydi, '1 marta chaqirilgan' deb tabloda qoladi va keyingisi chaqiriladi">
+                            <span>🚶‍♂️</span>
+                            <span>Kelmadi</span>
+                        </button>
+                        <button onclick="doctorCompleteActive()" class="py-2 px-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs shadow-md shadow-emerald-600/30 transition flex items-center justify-center space-x-1" title="Bemor qabulini yakunlash">
+                            <span>✅</span>
+                            <span>Tugatish</span>
+                        </button>
+                        <button onclick="doctorCancelActive()" class="py-2 px-2 bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-800 font-bold rounded-xl text-xs transition flex items-center justify-center space-x-1" title="Navbatni bekor qilish">
+                            <span>❌</span>
+                            <span>Bekor</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: 2 TA TABLO (1-TABLO: ONLAYN BEMORLAR, 2-TABLO: JONLI BEMORLAR) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- 1-TABLO: ONLAYN BEMORLAR (Web & Telegram orqali navbat olganlar) -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-cyan-500/30 flex flex-col shadow-xl">
+                <div class="flex flex-wrap items-center justify-between pb-3.5 border-b border-slate-800 mb-4 gap-2">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="text-2xl">🌐</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-white">1-Tablo: Onlayn Bemorlarim</h3>
+                            <p class="text-[11px] text-cyan-300">Sizning xonangizga web sayt va Telegram orqali olingan navbatlar</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span id="badge-online-count" class="px-3 py-1 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800 text-xs font-mono font-bold">
+                            0 kishi
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex-1 overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm min-w-[650px]">
+                        <thead class="text-[11px] uppercase text-slate-400 border-b border-slate-800 whitespace-nowrap">
+                            <tr>
+                                <th class="py-2.5 px-3 min-w-[90px] whitespace-nowrap">Talon</th>
+                                <th class="py-2.5 px-3 min-w-[140px]">Bemor</th>
+                                <th class="py-2.5 px-2.5 text-center min-w-[85px] whitespace-nowrap">Vaqti</th>
+                                <th class="py-2.5 px-2.5 text-center min-w-[180px] whitespace-nowrap">To'lov / Holati</th>
+                                <th class="py-2.5 px-2.5 text-center min-w-[130px] whitespace-nowrap">Harakat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-online-patients" class="divide-y divide-slate-800/60">
+                            <tr>
+                                <td colspan="5" class="py-8 text-center text-slate-500 text-xs">
+                                    Onlayn navbatda bemorlar yo'q
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2-TABLO: JONLI BEMORLAR (Kasalxonaga kelib qabul bo'limidan navbat olganlar) -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-amber-500/30 flex flex-col shadow-xl">
+                <div class="flex flex-wrap items-center justify-between pb-3.5 border-b border-slate-800 mb-4 gap-2">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="text-2xl">🏢</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-white">2-Tablo: Jonli Bemorlarim</h3>
+                            <p class="text-[11px] text-amber-300">Sizning xonangizga kasalxona qabulxonasidan olingan navbatlar</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span id="badge-live-count" class="px-3 py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-800 text-xs font-mono font-bold">
+                            0 kishi
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex-1 overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm min-w-[650px]">
+                        <thead class="text-[11px] uppercase text-slate-400 border-b border-slate-800 whitespace-nowrap">
+                            <tr>
+                                <th class="py-2.5 px-3 min-w-[90px] whitespace-nowrap">Talon</th>
+                                <th class="py-2.5 px-3 min-w-[140px]">Bemor</th>
+                                <th class="py-2.5 px-2.5 text-center min-w-[85px] whitespace-nowrap">Vaqti</th>
+                                <th class="py-2.5 px-2.5 text-center min-w-[180px] whitespace-nowrap">To'lov / Holati</th>
+                                <th class="py-2.5 px-2.5 text-center min-w-[130px] whitespace-nowrap">Harakat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-live-patients" class="divide-y divide-slate-800/60">
+                            <tr>
+                                <td colspan="5" class="py-8 text-center text-slate-500 text-xs">
+                                    Jonli navbatda bemorlar yo'q
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL 1: TO'LOV KIRITISH / O'ZGARTIRISH MODALI -->
+    <div id="payment-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="glass-panel-glow bg-[#0b1328] border-2 border-cyan-500/50 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">💳</span>
+                    <h3 class="text-lg font-bold text-white">Bemor To'lovini Qayd Etish</h3>
+                </div>
+                <button type="button" onclick="closePaymentModal()" class="text-slate-400 hover:text-white p-1 text-lg">✕</button>
+            </div>
+
+            <input type="hidden" id="pay-modal-queue-id">
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1">Bemor F.I.SH.</label>
+                    <div id="pay-modal-patient-name" class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 font-bold text-cyan-300 text-sm">--</div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1">To'lov Summasi (so'mda)</label>
+                    <input type="number" id="pay-modal-amount" step="5000" min="0" value="100000" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono font-bold focus:border-cyan-400 focus:outline-none text-base">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1">To'lov Holati</label>
+                    <select id="pay-modal-status" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold focus:border-cyan-400 focus:outline-none text-sm">
+                        <option value="paid">✅ To'langan (Qabul qilindi)</option>
+                        <option value="unpaid">⚠️ To'lanmagan (Qarz / Kutilmoqda)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="pt-3 flex gap-3">
+                <button type="button" onclick="closePaymentModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition">
+                    Bekor qilish
+                </button>
+                <button type="button" onclick="submitPaymentUpdate()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/30 transition">
+                    💾 Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: SHIFOKORNING KUNLIK QABUL VA TUSHUM HISOBOTI MODALI -->
+    <div id="report-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="glass-panel-glow bg-[#0b1328] border-2 border-cyan-500/50 rounded-3xl max-w-3xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl">📊</span>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-black text-white">Kunlik Qabul va Tushum Hisoboti</h3>
+                        <p id="report-doctor-name" class="text-xs text-cyan-300">Shifokor qabullari statistikasi</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeDoctorReportModal()" class="text-slate-400 hover:text-white p-1 text-lg">✕</button>
+            </div>
+
+            <!-- Summary KPI cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-emerald-950/50 border border-emerald-800/80 flex items-center space-x-3">
+                    <span class="text-3xl">👥</span>
+                    <div>
+                        <div class="text-xs text-emerald-300 uppercase font-bold tracking-wider">Bugun Qabul Qilingan</div>
+                        <div id="report-modal-count" class="text-2xl font-black font-mono text-white mt-0.5">0 ta bemor</div>
+                    </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-cyan-950/50 border border-cyan-800/80 flex items-center space-x-3">
+                    <span class="text-3xl">💰</span>
+                    <div>
+                        <div class="text-xs text-cyan-300 uppercase font-bold tracking-wider">Bugungi Jami Tushum</div>
+                        <div id="report-modal-revenue" class="text-2xl font-black font-mono text-cyan-300 mt-0.5">0 so'm</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Patients Table -->
+            <div class="flex-1 overflow-y-auto border border-slate-800 rounded-2xl p-2 bg-slate-900/50">
+                <table class="w-full text-left text-xs">
+                    <thead class="text-[11px] uppercase text-slate-400 border-b border-slate-800 sticky top-0 bg-slate-900/90 backdrop-blur-md">
+                        <tr>
+                            <th class="py-2 px-3">Talon</th>
+                            <th class="py-2 px-3">Bemor F.I.SH.</th>
+                            <th class="py-2 px-3">Turi</th>
+                            <th class="py-2 px-3 text-right">Vaqt</th>
+                            <th class="py-2 px-3 text-right">To'lov</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-report-completed" class="divide-y divide-slate-800/60">
+                        <tr>
+                            <td colspan="5" class="py-8 text-center text-slate-500">
+                                Bugun hali qabul qilingan bemorlar yo'q
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Modal footer buttons -->
+            <div class="pt-2 flex justify-between items-center gap-3">
+                <button type="button" onclick="printReportModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs flex items-center space-x-1.5 transition">
+                    <span>🖨️</span>
+                    <span>Chop Etish</span>
+                </button>
+                <button type="button" onclick="closeDoctorReportModal()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition">
+                    Yopish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDocId = 0; // Default: 0 = Barcha Shifokorlar (Umumiy) - TV bilan 100% bir xil!
+        let allDoctorsCache = [];
+        let activePatient = null;
+        let stopwatchInterval = null;
+        let elapsedSeconds = 0;
+        let docAvgMinutes = 10.0;
+        let doctorWs = null;
+        let latestDashboardData = null;
+        let latestClinicData = null;
+        let scopeOnlineFilter = 'all'; // 'all' = barcha onlayn bemorlar (TV bilan bir xil), 'my' = faqat shu shifokor
+        let scopeLiveFilter = 'all';   // 'all' = barcha jonli bemorlar (TV bilan bir xil), 'my' = faqat shu shifokor
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadDoctorOptions();
+            await fetchQueueState();
+            initDoctorWebSocket();
+
+            // Auto-polling every 2 seconds guarantees instant arrival even without page reload
+            setInterval(fetchQueueState, 2000);
+        });
+
+        // Instant refresh when user returns to doctor dashboard tab
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                fetchQueueState();
+                if (!doctorWs || doctorWs.readyState !== WebSocket.OPEN) {
+                    initDoctorWebSocket();
+                }
+            }
+        });
+
+        // ==========================================
+        // DOCTOR CABINET AUTHENTICATION & STRICT ISOLATION
+        // ==========================================
+        let selectedDoctorId = 1;
+
+        async function loadDoctorOptions() {
+            try {
+                const res = await fetch('/api/doctors?_t=' + Date.now(), { cache: 'no-store' });
+                allDoctorsCache = await res.json();
+
+                renderLoginDoctorCards(allDoctorsCache);
+
+                // Check stored authentication or URL query
+                const savedAuthId = localStorage.getItem('cerebro_doctor_auth_id') || localStorage.getItem('cerebro_doctor_id');
+                const urlParams = new URLSearchParams(window.location.search);
+                const paramDoc = urlParams.get('doc');
+
+                let targetId = null;
+                if (paramDoc && !isNaN(parseInt(paramDoc))) {
+                    targetId = parseInt(paramDoc);
+                } else if (savedAuthId && !isNaN(parseInt(savedAuthId)) && parseInt(savedAuthId) > 0) {
+                    targetId = parseInt(savedAuthId);
+                }
+
+                if (targetId && allDoctorsCache.some(d => d.id === targetId)) {
+                    currentDocId = targetId;
+                    localStorage.setItem('cerebro_doctor_auth_id', currentDocId);
+                    localStorage.setItem('cerebro_doctor_id', currentDocId);
+                    showDoctorWorkspace();
+                    await fetchQueueState();
+                } else {
+                    currentDocId = 0;
+                    showDoctorLoginOverlay();
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function renderLoginDoctorCards(doctors) {
+            const container = document.getElementById('login-doctor-cards');
+            if (!container) return;
+
+            const icons = ['👨‍⚕️', '👩‍⚕️', '👨‍⚕️', '👩‍⚕️'];
+            container.innerHTML = doctors.map((d, idx) => {
+                const isSel = (d.id === selectedDoctorId);
+                const borderCls = isSel ? 'border-cyan-400 bg-cyan-950/60 shadow-lg shadow-cyan-500/25 ring-2 ring-cyan-500/30' : 'border-slate-700/80 hover:border-slate-500 hover:bg-slate-800/80';
+                return `
+                    <div onclick="selectDoctorLoginCard(${d.id})" id="login-doc-card-${d.id}" class="p-3.5 rounded-2xl bg-slate-900 border ${borderCls} cursor-pointer transition transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-11 h-11 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl shadow-inner">
+                                ${icons[idx % icons.length]}
+                            </span>
+                            <div>
+                                <div class="text-sm font-black text-white">${d.full_name}</div>
+                                <div class="text-xs text-slate-400 font-medium">${d.specialty}</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="px-2.5 py-1 rounded-full bg-cyan-950 border border-cyan-700 text-cyan-300 font-mono font-bold text-xs shadow-sm">
+                                ${d.room_number}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectDoctorLoginCard(id) {
+            selectedDoctorId = id;
+            const input = document.getElementById('selected-doctor-id');
+            if (input) input.value = id;
+            if (allDoctorsCache && allDoctorsCache.length > 0) {
+                renderLoginDoctorCards(allDoctorsCache);
+            }
+        }
+
+        async function handleDoctorCabinetLogin(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const docId = parseInt(document.getElementById('selected-doctor-id')?.value || selectedDoctorId);
+            const pwd = (document.getElementById('doctor-cabinet-password')?.value || '').trim();
+            const errEl = document.getElementById('doctor-login-error');
+            const btn = document.getElementById('btn-doctor-cabinet-submit');
+
+            if (errEl) errEl.classList.add('hidden');
+            if (btn) btn.innerHTML = `<span>⏳ Tekshirilmoqda...</span>`;
+
+            try {
+                const res = await fetch('/api/admin/doctor-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ doctor_id: docId, password: pwd })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    currentDocId = data.doctor.id;
+                    localStorage.setItem('cerebro_doctor_auth_id', currentDocId);
+                    localStorage.setItem('cerebro_doctor_id', currentDocId);
+                    showDoctorWorkspace();
+                    await fetchQueueState();
+                } else {
+                    if (errEl) {
+                        errEl.textContent = data.detail || "Parol noto'g'ri! (Standart: 123)";
+                        errEl.classList.remove('hidden');
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Server bilan aloqa xatosi yuz berdi");
+            } finally {
+                if (btn) btn.innerHTML = `<span>🚀</span><span>Kabinetga Kirish</span>`;
+            }
+            return false;
+        }
+
+        function showDoctorLoginOverlay() {
+            const overlay = document.getElementById('doctor-login-overlay');
+            const mainApp = document.getElementById('doctor-main-app');
+            const headerBadge = document.getElementById('doctor-header-auth-badge');
+            const logoutBtn = document.getElementById('btn-doctor-logout');
+
+            if (overlay) overlay.classList.remove('hidden');
+            if (mainApp) mainApp.classList.add('hidden');
+            if (headerBadge) headerBadge.classList.add('hidden');
+            if (logoutBtn) logoutBtn.classList.add('hidden');
+        }
+
+        function showDoctorWorkspace() {
+            const overlay = document.getElementById('doctor-login-overlay');
+            const mainApp = document.getElementById('doctor-main-app');
+            const headerBadge = document.getElementById('doctor-header-auth-badge');
+            const logoutBtn = document.getElementById('btn-doctor-logout');
+
+            if (overlay) overlay.classList.add('hidden');
+            if (mainApp) mainApp.classList.remove('hidden');
+            if (headerBadge) headerBadge.classList.remove('hidden');
+            if (logoutBtn) logoutBtn.classList.remove('hidden');
+
+            updateDoctorProfileDisplay();
+        }
+
+        function doctorLogout() {
+            localStorage.removeItem('cerebro_doctor_auth_id');
+            localStorage.removeItem('cerebro_doctor_id');
+            currentDocId = 0;
+            latestDashboardData = null;
+            showDoctorLoginOverlay();
+            if (allDoctorsCache && allDoctorsCache.length > 0) {
+                renderLoginDoctorCards(allDoctorsCache);
+            }
+        }
+
+        function updateDoctorProfileDisplay() {
+            if (!currentDocId || !allDoctorsCache) return;
+            const doc = allDoctorsCache.find(d => d.id === currentDocId);
+            if (!doc) return;
+
+            // Header badge
+            const hName = document.getElementById('header-doctor-name');
+            if (hName) hName.textContent = doc.full_name;
+            const hRoom = document.getElementById('header-doctor-room');
+            if (hRoom) hRoom.textContent = doc.room_number;
+
+            // Workspace active banner
+            const rName = document.getElementById('active-doctor-fullname');
+            if (rName) rName.textContent = doc.full_name;
+            const rRoom = document.getElementById('active-doctor-room');
+            if (rRoom) rRoom.textContent = doc.room_number;
+            const rSpec = document.getElementById('active-doctor-specialty');
+            if (rSpec) rSpec.textContent = doc.specialty;
+        }
+
+        async function fetchQueueState() {
+            if (!currentDocId) return;
+            try {
+                const _t = Date.now();
+                // Strictly fetch this doctor's own queues and updated doctor info
+                const [docsRes, docRes] = await Promise.all([
+                    fetch(`/api/doctors?_t=${_t}`, { cache: 'no-store' }),
+                    fetch(`/api/queue/status/${currentDocId}?_t=${_t}`, { cache: 'no-store' })
+                ]);
+
+                if (docsRes.ok) {
+                    allDoctorsCache = await docsRes.json();
+                    updateDoctorProfileDisplay();
+                }
+                if (docRes.ok) {
+                    latestDashboardData = await docRes.json();
+                    renderDashboard(latestDashboardData);
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function renderDashboard(data) {
+            docAvgMinutes = data.average_wait_minutes || 10.0;
+            const avgEl = document.getElementById('doc-avg-stat');
+            if (avgEl) avgEl.textContent = `${docAvgMinutes.toFixed(1)} daqiqa`;
+            const limitEl = document.getElementById('stopwatch-limit');
+            if (limitEl) limitEl.textContent = `/ ${Math.round(docAvgMinutes)}:00`;
+
+            // Update Status Ribbon: Kutayotganlar & Jarayonda
+            const statWaitingPill = document.getElementById('stat-waiting-pill');
+            const statServingPill = document.getElementById('stat-serving-pill');
+            const allUpcoming = data.upcoming || [];
+            if (statWaitingPill) statWaitingPill.textContent = allUpcoming.length;
+            if (statServingPill) statServingPill.textContent = data.current_patient ? 1 : 0;
+
+            // Update End-of-Day Daily Stats
+            const docStats = data.doctor_stats || {};
+            const completedCount = docStats.completed_count || 0;
+            const todayRevenue = docStats.today_revenue || 0;
+
+            const completedCountEl = document.getElementById('doc-completed-count');
+            if (completedCountEl) completedCountEl.textContent = completedCount;
+
+            const todayRevenueEl = document.getElementById('doc-today-revenue');
+            if (todayRevenueEl) todayRevenueEl.textContent = Number(todayRevenue).toLocaleString();
+
+            // Active patient
+            activePatient = data.current_patient;
+            const srcBadge = document.getElementById('active-source-badge');
+            const payBadge = document.getElementById('active-payment-badge');
+            const btnEditPay = document.getElementById('btn-edit-active-pay');
+
+            if (activePatient) {
+                document.getElementById('active-queue-num').textContent = `№ ${activePatient.queue_number}`;
+                document.getElementById('active-patient-name').textContent = activePatient.patient_name;
+                document.getElementById('active-patient-phone').textContent = `Telefon: ${activePatient.patient_phone || '--'}${activePatient.room_number ? ' | 📍 ' + activePatient.room_number + ' (' + (activePatient.doctor_name || 'Shifokor') + ')' : ''}`;
+
+                // Source badge
+                if (srcBadge) {
+                    srcBadge.classList.remove('hidden');
+                    if (activePatient.source === 'reception') {
+                        srcBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-950 border border-amber-800 text-amber-300';
+                        srcBadge.textContent = '🏢 Jonli Qabulxona';
+                    } else {
+                        srcBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-300';
+                        srcBadge.textContent = '🌐 Onlayn Navbat';
+                    }
+                }
+
+                // Payment & Confirmation badge
+                if (payBadge) {
+                    payBadge.classList.remove('hidden');
+                    const amt = activePatient.payment_amount || 0;
+                    const isPaid = (activePatient.payment_status === 'paid' || amt > 0 || activePatient.is_confirmed);
+                    if (isPaid) {
+                        payBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-950 border border-emerald-600 text-emerald-300';
+                        payBadge.textContent = `✅ Tasdiqlangan (${Number(amt).toLocaleString()} so'm)`;
+                    } else {
+                        payBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-950 border border-amber-600 text-amber-300 animate-pulse';
+                        payBadge.textContent = `🟡 Jarayonda`;
+                    }
+                }
+
+                if (btnEditPay) btnEditPay.classList.remove('hidden');
+
+                elapsedSeconds = activePatient.elapsed_seconds || 0;
+                startStopwatch();
+            } else {
+                document.getElementById('active-queue-num').textContent = `№ --`;
+                document.getElementById('active-patient-name').textContent = `Bemor qabulda emas`;
+                document.getElementById('active-patient-phone').textContent = `Telefon: --`;
+                if (srcBadge) srcBadge.classList.add('hidden');
+                if (payBadge) payBadge.classList.add('hidden');
+                if (btnEditPay) btnEditPay.classList.add('hidden');
+                stopStopwatch();
+                document.getElementById('stopwatch-timer').textContent = '00:00';
+            }
+
+            // Split upcoming into 2 TABLOS: strictly for this doctor
+            const myOnline = allUpcoming.filter(i => i.source !== 'reception' && i.doctor_id === currentDocId);
+            const myLive = allUpcoming.filter(i => i.source === 'reception' && i.doctor_id === currentDocId);
+
+            const onlineList = myOnline;
+            const liveList = myLive;
+
+            // 1-TABLO RENDER (Onlayn Bemorlar)
+            const bOnlineCount = document.getElementById('badge-online-count');
+            if (bOnlineCount) bOnlineCount.textContent = `${onlineList.length} kishi`;
+            const tbodyOnline = document.getElementById('tbody-online-patients');
+
+            if (onlineList.length === 0) {
+                tbodyOnline.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Sizning qabulingizda onlayn navbatda bemorlar yo'q</td></tr>`;
+            } else {
+                tbodyOnline.innerHTML = onlineList.map(item => {
+                    const amt = item.payment_amount || 0;
+                    const isPaid = Boolean(item.payment_status === 'paid' || amt > 0 || item.is_confirmed);
+                    const amtFormatted = Number(amt).toLocaleString().replace(/\s/g, '&nbsp;');
+                    const statusBadgeHtml = isPaid
+                        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/80 text-emerald-300 text-xs font-bold whitespace-nowrap shadow-sm"><span>✅</span><span>Tasdiqlangan</span>${amt > 0 ? `<span class="text-[11px] font-mono text-emerald-400 font-semibold">(${amtFormatted}&nbsp;so'm)</span>` : ''}</span>`
+                        : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/90 border border-amber-500/80 text-amber-300 text-xs font-bold whitespace-nowrap shadow-sm animate-pulse"><span>🟡</span><span>Jarayonda</span><span class="text-[10px] text-amber-400/90 font-medium">(To'lanmagan)</span></span>`;
+
+                    const callCount = item.call_count || 0;
+                    const callCountBadge = callCount > 0
+                        ? `<div class="mt-1"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/70 text-amber-300 text-[10px] font-black animate-pulse shadow-sm"><span>⚠️</span><span>${callCount}&nbsp;marta chaqirilgan</span></span></div>`
+                        : '';
+                    const callBtnText = callCount > 0 ? 'Qayta' : 'Chaqirish';
+                    const callBtnIcon = callCount > 0 ? '🔁' : '📢';
+
+                    return `
+                        <tr class="hover:bg-slate-800/40 transition">
+                            <td class="py-3 px-3 font-mono font-black text-cyan-400 text-sm whitespace-nowrap tracking-wider min-w-[90px]">№&nbsp;${item.queue_number}</td>
+                            <td class="py-3 px-3 min-w-[150px]">
+                                <div class="font-bold text-white leading-tight truncate max-w-[180px]">${item.patient_name}</div>
+                                <div class="text-[11px] text-slate-400 font-mono mt-0.5 whitespace-nowrap">${item.patient_phone || '--'}</div>
+                                <div class="mt-1">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-cyan-950/90 border border-cyan-500/40 text-[10px] font-bold text-cyan-300 font-mono whitespace-nowrap">
+                                        📍 ${item.room_number || '1-xona'} • ${item.doctor_name || 'Shifokor'}
+                                    </span>
+                                </div>
+                                ${callCountBadge}
+                            </td>
+                            <td class="py-3 px-2 text-center whitespace-nowrap min-w-[85px]">
+                                <span class="inline-block px-2 py-0.5 bg-slate-900 border border-slate-700 rounded-md font-mono text-cyan-300 text-xs font-bold whitespace-nowrap">
+                                    ${item.preferred_time ? '🕒 ' + item.preferred_time : item.estimated_time}
+                                </span>
+                                <div class="text-[10px] text-slate-500 mt-0.5 whitespace-nowrap">~${item.wait_minutes} daq</div>
+                            </td>
+                            <td class="py-3 px-2 text-center whitespace-nowrap min-w-[180px]">
+                                ${statusBadgeHtml}
+                            </td>
+                            <td class="py-3 px-2 text-center whitespace-nowrap min-w-[130px]">
+                                <div class="inline-flex items-center justify-center space-x-1.5 whitespace-nowrap">
+                                    <button onclick="callSpecificPatient(${item.id})" class="px-2.5 py-1.5 ${callCount > 0 ? 'bg-amber-600 hover:bg-amber-500 text-slate-950 font-black' : 'bg-cyan-600 hover:bg-cyan-500 text-white font-black'} text-xs rounded-xl transition shadow shadow-cyan-600/30 inline-flex items-center space-x-1 whitespace-nowrap" title="${callCount > 0 ? 'Bemor kelmagan edi, qayta chaqirish' : 'Chaqirish'}">
+                                        <span>${callBtnIcon}</span>
+                                        <span>${callBtnText}</span>
+                                    </button>
+                                    <button onclick="doctorDeleteQueue(${item.id}, '${item.patient_name.replace(/'/g, "\\'")}', '${item.queue_number}')" class="p-1.5 bg-rose-950/80 hover:bg-rose-900 border border-rose-800 text-rose-300 rounded-xl text-xs font-bold transition whitespace-nowrap" title="Adashib olingan navbatni o'chirib tashlash">
+                                        🗑️
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // 2-TABLO RENDER (Jonli Bemorlar)
+            const bLiveCount = document.getElementById('badge-live-count');
+            if (bLiveCount) bLiveCount.textContent = `${liveList.length} kishi`;
+            const tbodyLive = document.getElementById('tbody-live-patients');
+
+            if (liveList.length === 0) {
+                tbodyLive.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Sizning qabulingizda jonli navbatda bemorlar yo'q</td></tr>`;
+            } else {
+                tbodyLive.innerHTML = liveList.map(item => {
+                    const amt = item.payment_amount || 0;
+                    const isPaid = Boolean(item.payment_status === 'paid' || amt > 0 || item.is_confirmed);
+                    const amtFormatted = Number(amt).toLocaleString().replace(/\s/g, '&nbsp;');
+                    const statusBadgeHtml = isPaid
+                        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/80 text-emerald-300 text-xs font-bold whitespace-nowrap shadow-sm"><span>✅</span><span>Tasdiqlangan</span>${amt > 0 ? `<span class="text-[11px] font-mono text-emerald-400 font-semibold">(${amtFormatted}&nbsp;so'm)</span>` : ''}</span>`
+                        : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/90 border border-amber-500/80 text-amber-300 text-xs font-bold whitespace-nowrap shadow-sm animate-pulse"><span>🟡</span><span>Jarayonda</span><span class="text-[10px] text-amber-400/90 font-medium">(To'lanmagan)</span></span>`;
+
+                    const callCount = item.call_count || 0;
+                    const callCountBadge = callCount > 0
+                        ? `<div class="mt-1"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/70 text-amber-300 text-[10px] font-black animate-pulse shadow-sm"><span>⚠️</span><span>${callCount}&nbsp;marta chaqirilgan</span></span></div>`
+                        : '';
+                    const callBtnText = callCount > 0 ? 'Qayta' : 'Chaqirish';
+                    const callBtnIcon = callCount > 0 ? '🔁' : '📢';
+
+                    return `
+                        <tr class="hover:bg-slate-800/40 transition">
+                            <td class="py-3 px-3 font-mono font-black text-amber-400 text-sm whitespace-nowrap tracking-wider min-w-[90px]">№&nbsp;${item.queue_number}</td>
+                            <td class="py-3 px-3 min-w-[150px]">
+                                <div class="font-bold text-white leading-tight truncate max-w-[180px]">${item.patient_name}</div>
+                                <div class="text-[11px] text-amber-400/90 font-semibold mt-0.5 whitespace-nowrap">🏢 Kasalxonada kutmoqda</div>
+                                <div class="mt-1">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-950/90 border border-amber-500/40 text-[10px] font-bold text-amber-300 font-mono whitespace-nowrap">
+                                        📍 ${item.room_number || '1-xona'} • ${item.doctor_name || 'Shifokor'}
+                                    </span>
+                                </div>
+                                ${callCountBadge}
+                            </td>
+                            <td class="py-3 px-2 text-center whitespace-nowrap min-w-[85px]">
+                                <span class="inline-block px-2 py-0.5 bg-slate-900 border border-slate-700 rounded-md font-mono text-amber-300 text-xs font-bold whitespace-nowrap">
+                                    ${item.estimated_time}
+                                </span>
+                                <div class="text-[10px] text-slate-500 mt-0.5 font-mono whitespace-nowrap">~${item.wait_minutes} daq</div>
+                            </td>
+                            <td class="py-3 px-2 text-center whitespace-nowrap min-w-[180px]">
+                                ${statusBadgeHtml}
+                            </td>
+                            <td class="py-3 px-2 text-center whitespace-nowrap min-w-[130px]">
+                                <div class="inline-flex items-center justify-center space-x-1.5 whitespace-nowrap">
+                                    <button onclick="callSpecificPatient(${item.id})" class="px-2.5 py-1.5 ${callCount > 0 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-black' : 'bg-amber-600 hover:bg-amber-500 text-slate-950 font-black'} text-xs rounded-xl transition shadow shadow-amber-600/30 inline-flex items-center space-x-1 whitespace-nowrap" title="${callCount > 0 ? 'Bemor kelmagan edi, qayta chaqirish' : 'Chaqirish'}">
+                                        <span>${callBtnIcon}</span>
+                                        <span>${callBtnText}</span>
+                                    </button>
+                                    <button onclick="doctorDeleteQueue(${item.id}, '${item.patient_name.replace(/'/g, "\\'")}', '${item.queue_number}')" class="p-1.5 bg-rose-950/80 hover:bg-rose-900 border border-rose-800 text-rose-300 rounded-xl text-xs font-bold transition whitespace-nowrap" title="Adashib olingan navbatni o'chirib tashlash">
+                                        🗑️
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ONE-CLICK CALL NEXT (1 Jonli / 1 Onlayn Alternating Round Robin for THIS DOCTOR)
+        async function doctorCallNextAuto() {
+            if (!currentDocId) return;
+            try {
+                const res = await fetch('/api/queue/call-next', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({doctor_id: currentDocId})
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    await fetchQueueState();
+                } else {
+                    alert(data.detail || "Sizning qabulingizda kutayotgan bemorlar yo'q!");
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function callSpecificPatient(queueId) {
+            try {
+                const res = await fetch(`/api/queue/call/${queueId}`, { method: 'POST' });
+                if (res.ok) {
+                    await fetchQueueState();
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function doctorRecallActive() {
+            if (!activePatient) {
+                alert("Hozirda chaqirilgan bemor mavjud emas!");
+                return;
+            }
+            await fetch(`/api/queue/recall/${activePatient.id}`, { method: 'POST' });
+        }
+
+        async function doctorSkipAbsentActive() {
+            if (!activePatient) {
+                alert("Hozirda chaqirilgan bemor mavjud emas!");
+                return;
+            }
+            try {
+                const res = await fetch(`/api/queue/skip-absent/${activePatient.id}`, { method: 'POST' });
+                const data = await res.json();
+                if (res.ok) {
+                    await fetchQueueState();
+                } else {
+                    alert(data.detail || "Xatolik yuz berdi");
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function doctorCompleteActive() {
+            if (!activePatient) {
+                alert("Hozirda qabuldagi bemor yo'q!");
+                return;
+            }
+            await fetch(`/api/queue/complete/${activePatient.id}`, { method: 'POST' });
+            await fetchQueueState();
+        }
+
+        async function doctorCancelActive() {
+            if (!activePatient) {
+                alert("Hozirda bekor qilish uchun bemor yo'q!");
+                return;
+            }
+            if (confirm(`№ ${activePatient.queue_number} (${activePatient.patient_name}) ni bekor qilmoqchimisiz?`)) {
+                await fetch(`/api/queue/cancel/${activePatient.id}`, { method: 'POST' });
+                await fetchQueueState();
+            }
+        }
+
+        async function doctorDeleteQueue(queueId, patientName, queueNum) {
+            if (confirm(`Rostdan ham № ${queueNum} (${patientName}) ning navbatini O'CHIRIB tashlamoqchimisiz?\n(Adashib navbat olingan bo'lsa ro'yxatdan o'chiriladi)`)) {
+                try {
+                    const res = await fetch(`/api/queue/${queueId}`, { method: 'DELETE' });
+                    if (res.ok) {
+                        await fetchQueueState();
+                    } else {
+                        alert("O'chirishda xatolik yuz berdi");
+                    }
+                } catch (e) {
+                    console.error(e);
+                    alert("Aloqa xatosi");
+                }
+            }
+        }
+
+        function editActivePatientPayment() {
+            if (!activePatient) return;
+            openPaymentModal(activePatient.id, activePatient.patient_name, activePatient.payment_amount || 100000, activePatient.payment_status || 'paid');
+        }
+
+        // PAYMENT MODAL CONTROLS
+        function openPaymentModal(queueId, patientName, defaultAmount = 100000, currentStatus = 'paid') {
+            document.getElementById('pay-modal-queue-id').value = queueId;
+            document.getElementById('pay-modal-patient-name').textContent = patientName;
+            document.getElementById('pay-modal-amount').value = defaultAmount || 100000;
+            document.getElementById('pay-modal-status').value = currentStatus === 'unpaid' ? 'unpaid' : 'paid';
+            document.getElementById('payment-modal').classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.add('hidden');
+        }
+
+        async function submitPaymentUpdate() {
+            const queueId = document.getElementById('pay-modal-queue-id').value;
+            const amount = parseFloat(document.getElementById('pay-modal-amount').value) || 0;
+            const status = document.getElementById('pay-modal-status').value;
+
+            try {
+                const res = await fetch(`/api/admin/queues/${queueId}/payment`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ amount: amount, status: status })
+                });
+                if (res.ok) {
+                    closePaymentModal();
+                    await fetchQueueState();
+                } else {
+                    alert("To'lovni saqlashda xatolik yuz berdi!");
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // DOCTOR END-OF-DAY REPORT MODAL
+        function openDoctorReportModal() {
+            if (!latestDashboardData) return;
+            const stats = latestDashboardData.doctor_stats || {};
+            const completed = latestDashboardData.completed_list || [];
+
+            document.getElementById('report-doctor-name').textContent = `${latestDashboardData.doctor_name || 'Shifokor'} (${latestDashboardData.room_number || '1-xona'}) bugungi qabullari`;
+            document.getElementById('report-modal-count').textContent = `${stats.completed_count || 0} ta bemor`;
+            document.getElementById('report-modal-revenue').textContent = `${Number(stats.today_revenue || 0).toLocaleString()} so'm`;
+
+            const tbody = document.getElementById('tbody-report-completed');
+            if (completed.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500">Bugun hali qabul qilingan bemorlar yo'q</td></tr>`;
+            } else {
+                tbody.innerHTML = completed.map(it => `
+                    <tr class="hover:bg-slate-800/40">
+                        <td class="py-2.5 px-3 font-mono font-bold text-cyan-400">№ ${it.queue_number}</td>
+                        <td class="py-2.5 px-3 font-bold text-white">${it.patient_name}</td>
+                        <td class="py-2.5 px-3">
+                            ${it.source === 'reception' ? '<span class="text-amber-300 font-semibold">🏢 Jonli</span>' : '<span class="text-cyan-300 font-semibold">🌐 Onlayn</span>'}
+                        </td>
+                        <td class="py-2.5 px-3 text-right font-mono text-slate-400">${it.finished_at || '--:--'}</td>
+                        <td class="py-2.5 px-3 text-right font-mono font-bold ${it.payment_amount > 0 ? 'text-emerald-300' : 'text-slate-500'}">
+                            ${it.payment_amount > 0 ? Number(it.payment_amount).toLocaleString() + " so'm" : "To'lanmagan"}
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            document.getElementById('report-modal').classList.remove('hidden');
+        }
+
+        function closeDoctorReportModal() {
+            document.getElementById('report-modal').classList.add('hidden');
+        }
+
+        function printReportModal() {
+            window.print();
+        }
+
+        function startStopwatch() {
+            if (stopwatchInterval) clearInterval(stopwatchInterval);
+            updateStopwatchDisplay();
+            stopwatchInterval = setInterval(() => {
+                elapsedSeconds++;
+                updateStopwatchDisplay();
+            }, 1000);
+        }
+
+        function stopStopwatch() {
+            if (stopwatchInterval) {
+                clearInterval(stopwatchInterval);
+                stopwatchInterval = null;
+            }
+        }
+
+        function updateStopwatchDisplay() {
+            const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+            const s = String(elapsedSeconds % 60).padStart(2, '0');
+            const timerEl = document.getElementById('stopwatch-timer');
+            if (timerEl) {
+                timerEl.textContent = `${m}:${s}`;
+                if (elapsedSeconds > (docAvgMinutes * 60)) {
+                    timerEl.className = 'text-3xl sm:text-4xl font-black font-mono text-rose-400 animate-pulse';
+                } else if (elapsedSeconds > (docAvgMinutes * 60 * 0.8)) {
+                    timerEl.className = 'text-3xl sm:text-4xl font-black font-mono text-amber-400';
+                } else {
+                    timerEl.className = 'text-3xl sm:text-4xl font-black font-mono text-cyan-300';
+                }
+            }
+        }
+
+        function initDoctorWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws`;
+
+            if (doctorWs) {
+                try { doctorWs.close(); } catch(e){}
+            }
+
+            doctorWs = new WebSocket(wsUrl);
+
+            doctorWs.onmessage = (event) => {
+                try {
+                    if (event.data === 'pong') return;
+                    const msg = JSON.parse(event.data);
+                    if (msg.event === 'QUEUE_SYNC' || msg.event === 'PATIENT_CALLED' || msg.event === 'DAILY_RESET_00_00') {
+                        // 1. Direct instant update from WebSocket payload
+                        if (msg.data) {
+                            latestClinicData = msg.data;
+                            if (currentDocId === 0) {
+                                latestDashboardData = msg.data;
+                                renderDashboard(latestDashboardData);
+                            }
+                        }
+                        if (msg.doc_state && currentDocId === msg.doctor_id) {
+                            latestDashboardData = msg.doc_state;
+                            renderDashboard(latestDashboardData);
+                        }
+                        // 2. Immediate async fetch to guarantee full fresh state
+                        fetchQueueState();
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            };
+
+            doctorWs.onclose = () => {
+                setTimeout(initDoctorWebSocket, 2000);
+            };
+
+            doctorWs.onerror = () => {
+                try { doctorWs.close(); } catch(e){}
+            };
+
+            // Heartbeat ping every 15s to keep WebSocket alive through proxy timeouts
+            if (window.doctorPingInterval) clearInterval(window.doctorPingInterval);
+            window.doctorPingInterval = setInterval(() => {
+                if (doctorWs && doctorWs.readyState === WebSocket.OPEN) {
+                    doctorWs.send('ping');
+                }
+            }, 15000);
+        }
+    </script>
+</body>
+</html>

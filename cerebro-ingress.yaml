@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cerebro-ingress
+  namespace: cerebro
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: cerebro.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cerebro-svc
+                port:
+                  number: 80

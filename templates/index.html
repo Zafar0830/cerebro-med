@@ -1,0 +1,942 @@
+\<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEREBRO MED UMARBEK — Bosh Miya va Asab Tizimi Klinikasi</title>
+    <!-- TailwindCSS v3.4 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css?v=6.0">
+    <script src="/static/js/i18n.js?v=5.0"></script>
+</head>
+<body class="bg-[#070b14] text-slate-100 antialiased selection:bg-cyan-500 selection:text-black overflow-x-hidden font-sans">
+
+    <!-- Header / Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+            
+            <!-- Left: Logo & Hexagon -->
+            <a href="#" class="flex items-center space-x-3 group flex-shrink-0">
+                <div class="relative w-10 h-10 flex items-center justify-center flex-shrink-0">
+                    <svg class="absolute inset-0 w-full h-full rotate-hex text-cyan-400 opacity-80" viewBox="0 0 100 100">
+                        <polygon points="50 3, 93 25, 93 75, 50 97, 7 75, 7 25" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 4" />
+                    </svg>
+                    <span class="text-xl">🧠</span>
+                </div>
+                <div>
+                    <span class="text-lg sm:text-xl font-extrabold tracking-wider text-white group-hover:text-cyan-400 transition">
+                        CEREBRO MED 
+                    </span>
+                    <span class="text-[10px] sm:text-xs block text-cyan-400 font-semibold tracking-widest uppercase" data-i18n="brand_subtitle">
+                        UMARBEK XK
+                    </span>
+                </div>
+            </a>
+
+            <!-- Center: Navigation Links (Desktop) -->
+            <nav class="hidden xl:flex items-center space-x-5 text-sm font-semibold text-slate-300">
+                <a href="#services" class="hover:text-cyan-400 transition whitespace-nowrap" data-i18n="nav_services">Xizmatlar</a>
+                <a href="#diagnostics" class="hover:text-cyan-400 transition whitespace-nowrap" data-i18n="nav_diagnostics">Diagnostika</a>
+                <a href="#license" class="hover:text-cyan-400 transition whitespace-nowrap" data-i18n="nav_license">Litsenziya</a>
+                <a href="#live-board" class="text-cyan-300 hover:text-cyan-200 flex items-center space-x-1.5 transition whitespace-nowrap">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span data-i18n="nav_tv">Jonli Tablo</span>
+                </a>
+                <a href="#location" class="hover:text-cyan-400 transition flex items-center space-x-1 whitespace-nowrap">
+                    <span>📍</span>
+                    <span data-i18n="nav_location">Xarita & Manzil</span>
+                </a>
+                <a href="#contact" class="hover:text-cyan-400 transition whitespace-nowrap" data-i18n="nav_contact">Aloqa</a>
+            </nav>
+
+            <!-- Right: Language Switcher, Active Ticket Badge & Staff Access -->
+            <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
+                <!-- Active Ticket Floating Pill -->
+                <a href="#live-board" id="nav-ticket-pill" class="hidden px-2.5 py-1.5 rounded-xl bg-cyan-950 border border-cyan-400 text-cyan-300 text-xs font-bold flex items-center space-x-1.5 animate-pulse shadow-lg whitespace-nowrap">
+                    <span>🎫</span>
+                    <span><span data-i18n="nav_ticket_label">Talon</span> № <span id="nav-ticket-num">--</span></span>
+                </a>
+
+                <!-- Language Dropdown: UZB, ЎЗБ, RUS, ENG -->
+                <div class="relative inline-block text-left lang-dropdown-container">
+                    <button type="button" class="lang-dropdown-btn flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-cyan-300 border border-slate-700/80 text-xs font-black transition shadow focus:outline-none">
+                        <span class="lang-current-label">UZB</span>
+                        <svg class="w-3 h-3 text-slate-400 transition-transform duration-200 lang-dropdown-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown-menu hidden absolute right-0 mt-1.5 w-24 rounded-xl bg-[#0b1328]/95 border border-cyan-500/30 shadow-2xl backdrop-blur-xl py-1 z-50 divide-y divide-slate-800/60">
+                        <button type="button" class="lang-option-btn w-full px-3 py-1.5 text-center text-xs font-black hover:bg-slate-800 text-white transition tracking-wider" data-lang="uz">UZB</button>
+                        <button type="button" class="lang-option-btn w-full px-3 py-1.5 text-center text-xs font-black hover:bg-slate-800 text-slate-300 hover:text-white transition tracking-wider" data-lang="kr">ЎЗБ</button>
+                        <button type="button" class="lang-option-btn w-full px-3 py-1.5 text-center text-xs font-black hover:bg-slate-800 text-slate-300 hover:text-white transition tracking-wider" data-lang="ru">RUS</button>
+                        <button type="button" class="lang-option-btn w-full px-3 py-1.5 text-center text-xs font-black hover:bg-slate-800 text-slate-300 hover:text-white transition tracking-wider" data-lang="en">ENG</button>
+                    </div>
+                </div>
+
+                <a href="tel:+998755600303" class="hidden sm:flex items-center space-x-1.5 text-xs font-bold text-slate-200 hover:text-white px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 transition whitespace-nowrap">
+                    <span>📞</span>
+                    <span>(75) 560-03-03</span>
+                </a>
+
+                <!-- Staff Links: 3 ta Akountga to'g'ridan-to'g'ri kirish -->
+                <a href="/admin" title="Qabul Bo'limi (login: qabul, parol: 12345)" class="text-slate-400 hover:text-emerald-300 p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-xs font-semibold flex items-center">
+                    <span>🏢</span>
+                </a>
+                <a href="/doctor" title="Shifokor Ish Stoli (login: shifokor, parol: 123)" class="text-slate-400 hover:text-cyan-300 p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-xs font-semibold flex items-center">
+                    <span>👨‍⚕️</span>
+                </a>
+                <a href="/admin" title="Bosh Admin Paneli (login: admin, parol: 123)" class="text-slate-400 hover:text-amber-300 p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-xs font-semibold flex items-center">
+                    <span>⚙️</span>
+                </a>
+
+                <!-- Mobile Hamburger Button -->
+                <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white focus:outline-none">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu-drawer" class="hidden xl:hidden bg-[#070b14]/98 border-b border-cyan-500/20 px-4 py-4 space-y-3 backdrop-blur-xl">
+            <a href="#services" onclick="toggleMobileMenu()" class="block text-sm font-bold text-slate-300 hover:text-cyan-400 py-1" data-i18n="nav_services">Xizmatlar</a>
+            <a href="#diagnostics" onclick="toggleMobileMenu()" class="block text-sm font-bold text-slate-300 hover:text-cyan-400 py-1" data-i18n="nav_diagnostics">Diagnostika</a>
+            <a href="#license" onclick="toggleMobileMenu()" class="block text-sm font-bold text-slate-300 hover:text-cyan-400 py-1" data-i18n="nav_license">Litsenziya</a>
+            <a href="#live-board" onclick="toggleMobileMenu()" class="block text-sm font-bold text-cyan-300 hover:text-cyan-200 py-1" data-i18n="nav_tv">Jonli Tablo</a>
+            <a href="#location" onclick="toggleMobileMenu()" class="block text-sm font-bold text-slate-300 hover:text-cyan-400 py-1" data-i18n="nav_location">Xarita & Manzil</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block text-sm font-bold text-slate-300 hover:text-cyan-400 py-1" data-i18n="nav_contact">Aloqa</a>
+            <a href="tel:+998755600303" class="block text-xs font-mono font-bold text-cyan-300 pt-2 border-t border-slate-800">📞 (75) 560-03-03</a>
+        </div>
+    </header>
+
+    <!-- Hero Section: Clean Brain Hero Background with Direct Action Buttons -->
+    <section class="relative min-h-[92vh] flex items-center pt-28 pb-16 overflow-hidden">
+        
+        <!-- Exact Brain Hero Background Image -->
+        <div class="absolute inset-0 bg-cover bg-center lg:bg-right opacity-90 transition-all duration-700" style="background-image: url('/static/images/brain_hero.jpg');"></div>
+        
+        <!-- Deep Radial & Linear Gradient Overlays to preserve text readability on any device -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#070b14] via-[#070b14]/85 lg:via-[#070b14]/40 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#070b14] via-transparent to-[#070b14]/50"></div>
+
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl space-y-6 text-left">
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
+                    <span data-i18n="hero_title_1" class="block">Bosh Miya va Asab Tizimi Kasalliklarida</span>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300 text-glow-cyan block mt-1" data-i18n="hero_title_2">
+                        Aniq Diagnostika
+                    </span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-200 font-normal leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] max-w-2xl" data-i18n="hero_desc">
+                    Qashqadaryo, Yakkabog‘da eng so‘nggi texnologiyalar, real vaqtli elektron navbat va malakali nevropatologlar nazorati.
+                </p>
+
+                <!-- Quick Action Buttons -->
+                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <a href="#live-board" class="py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-emerald-500/30 transition transform hover:scale-105 active:scale-95 flex items-center space-x-2.5">
+                        <span class="text-xl">🎫</span>
+                        <span data-i18n="btn_take_queue">Jonli Navbat Olish</span>
+                    </a>
+                    <a href="/tv" target="_blank" class="py-3.5 px-6 rounded-2xl glass-panel hover:bg-slate-800/90 text-cyan-300 border border-cyan-500/40 font-bold text-sm sm:text-base transition flex items-center space-x-2.5 shadow-lg">
+                        <span class="text-xl">📺</span>
+                        <span data-i18n="btn_open_tv">Smart TV Tabloni Ochish</span>
+                    </a>
+                    <a href="https://yandex.uz/maps/-/CXv5NBNK" target="_blank" class="py-3.5 px-5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-500/40 font-bold text-sm transition flex items-center space-x-2">
+                        <span>🚗</span>
+                        <span data-i18n="btn_yandex_nav">Yandex Navigatsiya</span>
+                    </a>
+                </div>
+
+                <!-- Status Pills -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-2xl">
+                    <div class="glass-panel p-3.5 rounded-2xl border border-slate-800 flex flex-col justify-center min-h-[4.75rem]">
+                        <div class="text-[10px] text-slate-400 font-semibold uppercase leading-tight" data-i18n="stat_license">Davlat Litsenziyasi</div>
+                        <div class="text-sm sm:text-base font-bold text-white mt-1 font-mono">№ 152480</div>
+                    </div>
+                    <div class="glass-panel p-3.5 rounded-2xl border border-slate-800 flex flex-col justify-center min-h-[4.75rem]">
+                        <div class="text-[10px] text-slate-400 font-semibold uppercase leading-tight" data-i18n="stat_avg_time">O'rtacha Qabul</div>
+                        <div class="text-sm sm:text-base font-bold text-cyan-400 mt-1 font-mono" data-i18n="stat_avg_time_val">~10 daqiqa</div>
+                    </div>
+                    <div class="glass-panel p-3.5 rounded-2xl border border-slate-800 flex flex-col justify-center min-h-[4.75rem]">
+                        <div class="text-[10px] text-slate-400 font-semibold uppercase leading-tight" data-i18n="stat_realtime">Elektron Navbat</div>
+                        <div class="text-sm sm:text-base font-bold text-emerald-400 mt-1" data-i18n="stat_realtime_val">100% Real-vaqt</div>
+                    </div>
+                    <div class="glass-panel p-3.5 rounded-2xl border border-slate-800 flex flex-col justify-center min-h-[4.75rem]">
+                        <div class="text-[10px] text-slate-400 font-semibold uppercase leading-tight" data-i18n="stat_region">Hudud</div>
+                        <div class="text-sm sm:text-base font-bold text-slate-200 mt-1" data-i18n="stat_region_val">Yakkabog‘</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: JONLI TABLO VA ELEKTRON NAVBAT (Jonli Tablo menyusida tursin) -->
+    <section id="live-board" class="py-16 sm:py-20 relative bg-[#090e1d] border-t border-b border-cyan-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest px-3.5 py-1.5 bg-cyan-950/80 border border-cyan-800/80 rounded-full inline-flex items-center space-x-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span>Real-Vaqtli Jonli Tablo & Navbat Qabulxona</span>
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-3">
+                    Jonli Tablo & Elektron Navbat Olish
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-sm mt-2 max-w-xl mx-auto leading-relaxed">
+                    Kutish zalidagi holatni jonli kuzating, o'zingizga qulay vaqtga navbat oling yoki shaxsiy taloningiz holatini tekshiring!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left: Live TV Tablo Display Preview (7 cols) -->
+                <div class="lg:col-span-7 space-y-5">
+                    
+                    <!-- 1. Active Serving Stage Card -->
+                    <div class="glass-panel-glow rounded-3xl p-6 sm:p-8 border-2 border-cyan-500/50 shadow-2xl bg-gradient-to-br from-[#0c1630] via-[#091124] to-[#070d1d] relative overflow-hidden">
+                        <div class="flex items-center justify-between pb-3.5 border-b border-slate-800">
+                            <span class="px-3.5 py-1.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800 text-xs font-black tracking-wider flex items-center space-x-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                                <span>HOZIR SHIFOKOR QABULIDA</span>
+                            </span>
+                            <a href="/tv" target="_blank" class="px-3 py-1.5 rounded-xl bg-cyan-950/80 border border-cyan-700 hover:bg-cyan-900 text-cyan-300 text-xs font-bold flex items-center space-x-1.5 transition">
+                                <span>📺 Smart TV Katta Tablo</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+
+                        <div class="my-5 text-center">
+                            <div class="text-xs uppercase font-extrabold text-slate-400 tracking-wider">
+                                QABUL QILINAYOTGAN TALON RAQAMI
+                            </div>
+                            <div id="live-board-serving-num" class="text-7xl sm:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white via-cyan-100 to-cyan-400 font-mono tracking-tight my-2">
+                                № --
+                            </div>
+                            <div id="live-board-serving-name" class="text-2xl sm:text-3xl font-black text-white uppercase tracking-wide">
+                                KUTISH REJIMI
+                            </div>
+                            <div id="live-board-serving-room" class="text-sm sm:text-base font-bold text-cyan-300 mt-2">
+                                Dr. Umarbek G'ulomov (1-xona)
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                            <span>Klinika xronometraji asosida</span>
+                            <span class="flex items-center space-x-1 text-emerald-400 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>100% Sinxron</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 2. Upcoming Waiting Queues List -->
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-slate-800">
+                        <div class="flex items-center justify-between pb-3.5 border-b border-slate-800 mb-3.5">
+                            <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center space-x-2">
+                                <span>📋</span>
+                                <span>Keyingi Navbatlar Ro'yxati</span>
+                            </h3>
+                            <span id="live-board-total-count" class="text-xs font-mono font-bold text-cyan-400 px-2.5 py-1 bg-cyan-950/80 border border-cyan-800 rounded-full">
+                                Kutmoqda: 0 kishi
+                            </span>
+                        </div>
+                        <div id="live-board-upcoming-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                            <div class="py-8 text-center text-slate-500 text-xs">
+                                Navbatlar yuklanmoqda...
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Dedicated Booking & Ticket Card (5 cols) -->
+                <div id="booking" class="lg:col-span-5 w-full">
+                    
+                    <!-- 1. Simple Booking Form -->
+                    <div id="booking-form-container" class="glass-panel-glow rounded-3xl p-6 sm:p-7 border-2 border-cyan-500/50 shadow-2xl relative">
+                        <div class="mb-4">
+                            <span class="text-[11px] font-bold text-emerald-400 uppercase tracking-widest px-2.5 py-1 bg-emerald-950/80 border border-emerald-800 rounded-full inline-block" data-i18n="q_badge">
+                                Onlayn Elektron Navbat
+                            </span>
+                            <h3 class="text-xl sm:text-2xl font-black text-white mt-2" data-i18n="q_title">
+                                Jonli Navbat Olish
+                            </h3>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed" data-i18n="q_desc">
+                                Ismingizni kiriting va darhol navbat raqami oling! Monitor va telefonda kuzatib boring.
+                            </p>
+                        </div>
+
+                        <!-- Mode Selector: Tezkor vs Sizga Ma'qul Vaqt -->
+                        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-900/90 border border-slate-700/80 rounded-2xl mb-4 text-xs font-bold">
+                            <button type="button" id="btn-mode-instant" onclick="switchBookingMode('instant')" class="py-2.5 px-3 rounded-xl transition bg-cyan-600 text-white shadow">
+                                ⚡ Tezkor Navbat
+                            </button>
+                            <button type="button" id="btn-mode-preferred" onclick="switchBookingMode('preferred')" class="py-2.5 px-3 rounded-xl transition text-slate-400 hover:text-white">
+                                🕒 Ma'qul Vaqtni Tanlash
+                            </button>
+                        </div>
+
+                        <!-- Sunday / Working Hours Alert Banner -->
+                        <div id="queue-schedule-notice" class="hidden mb-3.5"></div>
+
+                        <form id="queue-booking-form" class="space-y-3.5">
+                            <div>
+                                <label for="patient-name" class="block text-xs font-bold uppercase text-slate-300 mb-1" data-i18n="f_name_label">
+                                    Bemorning F.I.SH. (To'liq Ismi) *
+                                </label>
+                                <input type="text" id="patient-name" required placeholder="Masalan: Zafar G'ulomov" data-i18n-placeholder="f_name_placeholder" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition font-medium">
+                            </div>
+
+                            <div>
+                                <label for="patient-phone" class="block text-xs font-bold uppercase text-slate-300 mb-1" data-i18n="f_phone_label">
+                                    Telefon Raqami *
+                                </label>
+                                <div class="relative">
+                                    <div id="phone-input-wrapper" class="flex rounded-xl overflow-hidden border border-slate-700 bg-slate-900/90 focus-within:border-cyan-500 transition">
+                                        <span class="inline-flex items-center px-3.5 bg-slate-800 text-cyan-300 font-mono font-bold text-sm border-r border-slate-700 select-none">
+                                            +998
+                                        </span>
+                                        <input type="tel" id="patient-phone" required placeholder="90 123 45 67" maxlength="12" class="w-full bg-transparent px-4 py-3 text-white text-sm focus:outline-none font-mono tracking-wider font-semibold">
+                                    </div>
+                                    <div id="phone-error-msg" class="hidden text-xs text-rose-400 font-bold mt-1.5 flex items-center space-x-1 animate-pulse">
+                                        <span>⚠️</span>
+                                        <span id="phone-error-text" data-i18n="phone_err_len">Faqat 9 ta raqam kiriting (masalan: 90 123 45 67)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="doctor-select" class="block text-xs font-bold uppercase text-slate-300 mb-1" data-i18n="f_doctor_label">
+                                    Shifokor va Xonani Tanlang *
+                                </label>
+                                <select id="doctor-select" onchange="loadDoctorAvailableSlots()" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition font-semibold">
+                                    <option value="">Shifokorlar yuklanmoqda...</option>
+                                </select>
+                            </div>
+
+                            <!-- Preferred Time Selection Box (Shows when mode is preferred) -->
+                            <div id="preferred-time-box" class="hidden space-y-3 pt-1">
+                                <div class="bg-blue-950/80 border border-cyan-500/40 rounded-2xl p-3 text-xs text-cyan-200 flex items-start space-x-2.5">
+                                    <span class="text-cyan-400 text-base flex-shrink-0 mt-0.5">ℹ️</span>
+                                    <div class="leading-relaxed">
+                                        <span class="font-bold text-white block mb-0.5">Sizga ma'qul vaqtda navbat olish rejimidasiz:</span>
+                                        O‘zingizga qulay borish vaqtini tanlang. Sizga ma'qul vaqt bo‘lishi bilan avtomatik tarzda o‘zim navbat olib beraman!
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="preferred-time-select" class="block text-xs font-bold uppercase text-slate-300 mb-1">
+                                        Bugun uchun Qulay Vaqtni Tanlang *
+                                    </label>
+                                    <select id="preferred-time-select" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition font-semibold">
+                                        <!-- Populated dynamically -->
+                                    </select>
+                                </div>
+
+                                <!-- Conflict Alert Box -->
+                                <div id="slot-conflict-alert" class="hidden bg-rose-950/90 border border-rose-500/60 rounded-2xl p-3.5 text-xs text-rose-200 space-y-2">
+                                    <div class="flex items-center space-x-2 font-bold text-rose-300">
+                                        <span>⚠️</span>
+                                        <span id="slot-conflict-msg">Siz belgilagan vaqtingizda boshqa mijoz yozilgan.</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-300">
+                                        Tavsiya etiladigan bo'sh vaqtlar:
+                                    </div>
+                                    <div id="slot-recommendations" class="flex flex-wrap gap-1.5 pt-1">
+                                        <!-- Recommendation chips -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Date Selection (1-kunlik navbat, o'tgan sanani tanlash taqiqlangan) -->
+                            <div>
+                                <label for="booking-date-select" class="block text-xs font-bold uppercase text-slate-300 mb-1">
+                                    Qabul Sanasi (Navbat Kuni) *
+                                </label>
+                                <div class="relative">
+                                    <input type="date" id="booking-date-select" required class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition font-semibold font-mono">
+                                </div>
+                                <p class="text-[11px] text-amber-300/90 mt-1 flex items-center space-x-1 font-medium">
+                                    <span>⚠️</span>
+                                    <span>Navbat faqat tanlangan 1 kun uchun amal qiladi. O'tgan sanani tanlab bo'lmaydi.</span>
+                                </p>
+                            </div>
+
+                            <button type="submit" id="btn-submit-queue" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-base shadow-xl shadow-emerald-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-glow-green" data-i18n="f_submit_btn">
+                                🎫 Navbat Olish (Talon Yaratish)
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- 2. Dynamic Digital Ticket Screen (Shows immediately upon taking ticket) -->
+                    <div id="online-ticket-display" class="hidden relative">
+                        <div class="absolute -inset-2 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 rounded-3xl blur-xl opacity-40 animate-pulse pointer-events-none"></div>
+
+                        <div class="relative glass-panel-glow rounded-3xl p-6 sm:p-7 border-2 border-cyan-400 shadow-2xl text-center">
+                            
+                            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800 text-xs font-bold uppercase tracking-wider mb-2">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                                <span data-i18n="t_active_badge">Sizning Elektron Taloningiz Faol</span>
+                            </div>
+
+                            <div class="my-3">
+                                <div class="text-xs uppercase font-semibold text-slate-400" data-i18n="t_your_num">Sizning Tartib Raqamingiz:</div>
+                                <div id="ticket-number" class="text-6xl sm:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white via-cyan-100 to-cyan-400 font-mono tracking-tight my-1">
+                                    № --
+                                </div>
+                                <div id="ticket-patient-name" class="text-xl sm:text-2xl font-extrabold text-white truncate max-w-xs mx-auto">
+                                    Bemor Ismi
+                                </div>
+                                <div id="ticket-doctor-info" class="text-xs sm:text-sm font-semibold text-cyan-400 mt-0.5 truncate">
+                                    Dr. Umarbek (1-xona)
+                                </div>
+                                <div id="ticket-date-info" class="text-xs font-mono font-bold text-slate-300 mt-1">
+                                    📅 Sana: --
+                                </div>
+                                <div id="ticket-status-badge-container" class="mt-3 mb-1">
+                                    <!-- Populated dynamically with 🟡 Jarayonda or ✅ Tasdiqlangan -->
+                                </div>
+                            </div>
+
+                            <!-- Status Grid: 4 items with uniform height -->
+                            <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto my-4 text-center">
+                                <div class="bg-slate-900/90 border border-slate-800 p-2.5 rounded-2xl flex flex-col justify-center min-h-[4.25rem]">
+                                    <span class="text-[10px] text-slate-400 uppercase font-semibold leading-tight" data-i18n="t_current_serving">Hozir Ko‘rikda</span>
+                                    <div id="ticket-current-serving" class="text-base sm:text-lg font-black text-amber-400 font-mono mt-0.5">
+                                        № --
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-900/90 border border-slate-800 p-2.5 rounded-2xl flex flex-col justify-center min-h-[4.25rem]">
+                                    <span class="text-[10px] text-slate-400 uppercase font-semibold leading-tight" data-i18n="t_people_ahead">Oldingizda</span>
+                                    <div id="ticket-people-ahead" class="text-base sm:text-lg font-black text-white font-mono mt-0.5">
+                                        0 kishi
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-900/90 border border-slate-800 p-2.5 rounded-2xl flex flex-col justify-center min-h-[4.25rem]">
+                                    <span class="text-[10px] text-slate-400 uppercase font-semibold leading-tight" data-i18n="t_eta">Taxminiy Kirish</span>
+                                    <div id="ticket-eta" class="text-base sm:text-lg font-black text-cyan-400 font-mono mt-0.5">
+                                        --:--
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-900/90 border border-slate-800 p-2.5 rounded-2xl flex flex-col justify-center min-h-[4.25rem]">
+                                    <span class="text-[10px] text-slate-400 uppercase font-semibold leading-tight" data-i18n="t_wait_mins">Kutish Vaqti</span>
+                                    <div id="ticket-wait-mins" class="text-base sm:text-lg font-black text-emerald-400 font-mono mt-0.5">
+                                        ~10 daq
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Real-time Warning Notice -->
+                            <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3 text-left flex items-start space-x-2.5 my-3.5">
+                                <span class="text-amber-400 text-base flex-shrink-0 mt-0.5">⚠️</span>
+                                <p class="text-xs text-amber-200/90 leading-relaxed font-medium">
+                                    Ushbu vaqt shifokor qabuli xronometrajiga asosan taxminiy hisoblangan. Navbatingiz bu vaqtdan sal oldin yoki sal keyinroq kelishi mumkin. Iltimos, 10–15 daqiqa oldin zalda hozir bo‘ling!
+                                </p>
+                            </div>
+
+                            <!-- Cancel Button -->
+                            <button onclick="confirmCancelTicket()" class="px-5 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-800 text-rose-300 font-bold text-xs transition" data-i18n="t_cancel_btn">
+                                ❌ Navbatni Bekor Qilish
+                            </button>
+
+                            <p class="text-[10px] text-slate-400 mt-3 leading-relaxed" data-i18n="t_disclaimer">
+                                Navbatingiz kelganda zal monitorida ovozli e'lon qilinadi.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Cancel Confirmation Modal -->
+    <div id="cancel-confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
+        <div class="glass-panel-glow max-w-md w-full rounded-3xl p-6 sm:p-8 border border-rose-500/50 text-center">
+            <div class="text-4xl mb-3">⚠️</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="modal_cancel_title">Navbatni bekor qilmoqchimisiz?</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed" data-i18n="modal_cancel_desc">
+                Agar navbatingizni bekor qilsangiz, sizning o'rningizdagi barcha bemorlar oldinga suriladi. Qaytadan navbat olsangiz, navbat oxiridan yangi raqam beriladi.
+            </p>
+            <div class="grid grid-cols-2 gap-3 mt-6">
+                <button onclick="closeCancelModal()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm" data-i18n="btn_back">
+                    Ortga qaytish
+                </button>
+                <button onclick="executeCancelTicket()" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-rose-600/30" data-i18n="btn_confirm_cancel">
+                    Ha, bekor qilish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Davlat Litsenziyasi va Yuridik Ishonch Bloki (3D Tilt Card) -->
+    <section id="license" class="py-16 sm:py-20 relative bg-slate-950/60 border-t border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest px-3 py-1 bg-cyan-950/60 border border-cyan-800/60 rounded-full" data-i18n="lic_badge">
+                    Yuridik Ishonch va Rasmiy Kafolat
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-3" data-i18n="lic_title">
+                    O‘zbekiston Respublikasi Sog‘liqni Saqlash Vazirligi Litsenziyasi
+                </h2>
+                <p class="text-slate-400 text-xs sm:text-sm mt-2" data-i18n="lic_desc">
+                    Faoliyat to‘liq qonuniy va litsenziyalangan asosda olib boriladi.
+                </p>
+            </div>
+
+            <div class="tilt-card-container max-w-3xl mx-auto">
+                <div class="tilt-card glass-panel-glow rounded-3xl p-6 sm:p-10 relative overflow-hidden border-2 border-cyan-500/40 shadow-2xl">
+                    <div class="tilt-glare absolute inset-0 pointer-events-none transition-opacity duration-200 opacity-0"></div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between pb-6 border-b border-slate-800 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 p-0.5 shadow-lg shadow-amber-500/20 flex-shrink-0">
+                                <div class="w-full h-full bg-[#0a0f1d] rounded-2xl flex items-center justify-center text-2xl">
+                                    🏛️
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-black text-white">
+                                    "CEREBRO MED UMARBEK"
+                                </h3>
+                                <p class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                                    XUSUSIY KORXONASI
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-3.5 py-1.5 bg-emerald-950/80 border border-emerald-500/50 rounded-xl text-emerald-300 font-extrabold text-[11px] flex items-center space-x-2 flex-shrink-0">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span data-i18n="lic_status">RASMIY REESTRDA TASDIQLANGAN</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-6">
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-semibold" data-i18n="lic_num_label">Litsenziya Raqami</span>
+                            <div class="text-xl sm:text-2xl font-black text-cyan-400 font-mono mt-0.5">№ 152480</div>
+                            <span class="text-xs text-slate-500 font-mono" data-i18n="lic_reestr_num">Reestr tartib raqami: L-29082043</span>
+                        </div>
+
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-semibold" data-i18n="lic_stir_label">STIR (INN)</span>
+                            <div class="text-xl sm:text-2xl font-black text-white font-mono mt-0.5">310833334</div>
+                            <span class="text-xs text-slate-500" data-i18n="lic_tax_reg">Davlat soliq inspeksiyasi ro‘yxatidan o‘tgan</span>
+                        </div>
+
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-semibold" data-i18n="lic_period_label">Amal Qilish Muddati</span>
+                            <div class="text-base font-bold text-slate-200 mt-0.5 font-mono">
+                                30.10.2023 — 30.10.2028 gacha
+                            </div>
+                            <span class="text-xs text-emerald-400 font-medium" data-i18n="lic_active_period">Faol (5 yillik litsenziya)</span>
+                        </div>
+
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-semibold" data-i18n="lic_org_label">Vakolatli Organ</span>
+                            <div class="text-base font-bold text-slate-200 mt-0.5">
+                                O‘zbekiston Respublikasi SSV
+                            </div>
+                            <span class="text-xs text-slate-400">Sog‘liqni saqlash vazirligi</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-xs text-slate-300">
+                            <span class="font-bold text-slate-100 block mb-0.5" data-i18n="lic_addr_label">📍 Yuridik va Faoliyat Manzili:</span>
+                            Qashqadaryo viloyati, Yakkabog‘ tumani, Jaychi MFY, Amir Temur ko‘chasi, 15-uy.
+                        </div>
+
+                        <div class="flex items-center space-x-3 bg-slate-900/90 border border-slate-700 p-2.5 rounded-2xl flex-shrink-0">
+                            <div class="w-10 h-10 bg-white p-1 rounded-lg flex items-center justify-center">
+                                <svg class="w-full h-full text-slate-900" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 3h2v3h-2v-3zm0-5h4v2h-4v-2zm-4 0h2v4h-2v-4zm2 2h2v2h-2v-2zm2 4v2h-4v-2h4zM9 9h6v6H9V9z"/>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-xs font-bold text-white" data-i18n="lic_qr_text">QR Reestr Tekshiruv</div>
+                                <div class="text-[10px] text-cyan-400 font-medium" data-i18n="lic_qr_sub">Litsenziyani tekshirish &rarr;</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Bo‘limlar va Xizmatlar Vitrinasi -->
+    <section id="services" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        
+        <!-- Ambient Glowing Background Orbs -->
+        <div class="absolute top-1/2 left-4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 animate-pulse"></div>
+        <div class="absolute top-1/2 right-4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 animate-pulse" style="animation-delay: 2.5s;"></div>
+
+        <div class="text-center max-w-3xl mx-auto mb-14 relative z-10">
+            <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest px-4 py-1.5 bg-cyan-950/80 border border-cyan-800/80 rounded-full shadow-lg shadow-cyan-950/40 inline-flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping inline-block"></span>
+                <span data-i18n="srv_badge">Ixtisoslashgan Tibbiy Yo'nalishlar</span>
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-4 tracking-tight" data-i18n="srv_title">
+                Bo‘limlar va Xizmatlar Vitrinasi
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-3 max-w-2xl mx-auto leading-relaxed" data-i18n="srv_desc">
+                Zamonaviy neyrologik apparat diagnostikasi va yuqori samarali davolash amaliyotlari.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+            
+            <!-- Card 1: Nevrologiya -->
+            <div class="showcase-card card-theme-cyan flex flex-col h-full group" data-department="nevrologiya">
+                <div class="showcase-spotlight"></div>
+                <div class="showcase-glow-orb"></div>
+                <div class="showcase-sheen"></div>
+                
+                <div class="showcase-img-box">
+                    <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80" alt="Nevrologiya" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a1124] via-[#0a1124]/40 to-transparent"></div>
+                    <span class="badge-float absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-950/85 backdrop-blur-md text-cyan-300 text-xs font-extrabold border border-cyan-500/40 shadow-lg flex items-center space-x-1.5 z-10">
+                        <span class="relative flex h-2 w-2 mr-0.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+                        </span>
+                        <span data-i18n="srv_card1_tag">Nevrologiya</span>
+                    </span>
+                    <span class="showcase-icon-badge text-cyan-300">🧠</span>
+                </div>
+
+                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between relative z-10">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-white group-hover:text-cyan-300 transition-colors flex items-center justify-between" data-i18n="srv_card1_title">
+                            <span>Nevrologiya va Qon-tomir tizimi</span>
+                            <span class="text-cyan-400 text-sm transform transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </h3>
+                        <p class="text-slate-400 text-xs mt-2.5 leading-relaxed" data-i18n="srv_card1_desc">
+                            Bosh miya qon aylanishi, insult reabilitatsiyasi, migren va uyqu buzilishlarini kompleks davolash.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                        <div>
+                            <span class="text-slate-400 font-medium block text-[11px]" data-i18n="srv_consultation">Konsultatsiya:</span>
+                            <span class="text-cyan-400 font-extrabold font-mono text-sm">250 000 <span class="text-xs font-sans" data-i18n="srv_sum">so'm</span></span>
+                        </div>
+                        <span class="showcase-action-pill px-3 py-1.5 rounded-xl bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 text-xs font-bold hover:bg-cyan-900 transition flex items-center space-x-1 shadow-sm">
+                            <span>Qabulga</span>
+                            <span>&rarr;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Apparat Diagnostikasi -->
+            <div id="diagnostics" class="showcase-card card-theme-blue flex flex-col h-full group" data-department="diagnostika">
+                <div class="showcase-spotlight"></div>
+                <div class="showcase-glow-orb"></div>
+                <div class="showcase-sheen"></div>
+                
+                <div class="showcase-img-box">
+                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80" alt="Apparat Diagnostikasi" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a1124] via-[#0a1124]/40 to-transparent"></div>
+                    <span class="badge-float absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-950/85 backdrop-blur-md text-blue-300 text-xs font-extrabold border border-blue-500/40 shadow-lg flex items-center space-x-1.5 z-10">
+                        <span class="relative flex h-2 w-2 mr-0.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-400"></span>
+                        </span>
+                        <span data-i18n="srv_card2_tag">Diagnostika</span>
+                    </span>
+                    <span class="showcase-icon-badge text-blue-300">🔬</span>
+                </div>
+
+                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between relative z-10">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-white group-hover:text-blue-300 transition-colors flex items-center justify-between" data-i18n="srv_card2_title">
+                            <span>Apparat Diagnostikasi</span>
+                            <span class="text-blue-400 text-sm transform transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </h3>
+                        <p class="text-slate-400 text-xs mt-2.5 leading-relaxed" data-i18n="srv_card2_desc">
+                            Ko'p kanalli EEG (Bosh miya ensefalografiyasi), UZI va Exokardiografiya tahlillari.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                        <div>
+                            <span class="text-slate-400 font-medium block text-[11px]" data-i18n="srv_eeg_exam">EEG tekshiruvi:</span>
+                            <span class="text-blue-400 font-extrabold font-mono text-sm">180 000 <span class="text-xs font-sans" data-i18n="srv_sum">so'm</span></span>
+                        </div>
+                        <span class="showcase-action-pill px-3 py-1.5 rounded-xl bg-blue-950/90 border border-blue-500/40 text-blue-300 text-xs font-bold hover:bg-blue-900 transition flex items-center space-x-1 shadow-sm">
+                            <span>Qabulga</span>
+                            <span>&rarr;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Muolaja va Intensiv Terapiya -->
+            <div class="showcase-card card-theme-emerald flex flex-col h-full group" data-department="statsionar">
+                <div class="showcase-spotlight"></div>
+                <div class="showcase-glow-orb"></div>
+                <div class="showcase-sheen"></div>
+                
+                <div class="showcase-img-box">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="Muolaja va Terapiya" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a1124] via-[#0a1124]/40 to-transparent"></div>
+                    <span class="badge-float absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-950/85 backdrop-blur-md text-emerald-300 text-xs font-extrabold border border-emerald-500/40 shadow-lg flex items-center space-x-1.5 z-10">
+                        <span class="relative flex h-2 w-2 mr-0.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                        </span>
+                        <span data-i18n="srv_card3_tag">Statsionar</span>
+                    </span>
+                    <span class="showcase-icon-badge text-emerald-300">🏥</span>
+                </div>
+
+                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between relative z-10">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-white group-hover:text-emerald-300 transition-colors flex items-center justify-between" data-i18n="srv_card3_title">
+                            <span>Muolaja va Intensiv Terapiya</span>
+                            <span class="text-emerald-400 text-sm transform transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </h3>
+                        <p class="text-slate-400 text-xs mt-2.5 leading-relaxed" data-i18n="srv_card3_desc">
+                            Kunduzgi statsionarda neyroprotektor infuzion muolajalar, fizioterapiya va blokadalar.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                        <div>
+                            <span class="text-slate-400 font-medium block text-[11px]" data-i18n="srv_complex_treatment">Kompleks:</span>
+                            <span class="text-emerald-400 font-extrabold font-mono text-sm">200 000 <span class="text-xs font-sans" data-i18n="srv_sum">so'm</span></span>
+                        </div>
+                        <span class="showcase-action-pill px-3 py-1.5 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-xs font-bold hover:bg-emerald-900 transition flex items-center space-x-1 shadow-sm">
+                            <span>Qabulga</span>
+                            <span>&rarr;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Shifokorlar Kabinetlari -->
+            <div class="showcase-card card-theme-purple flex flex-col h-full group" data-department="shifokorlar">
+                <div class="showcase-spotlight"></div>
+                <div class="showcase-glow-orb"></div>
+                <div class="showcase-sheen"></div>
+                
+                <div class="showcase-img-box">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80" alt="Shifokorlar Kabinetlari" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a1124] via-[#0a1124]/40 to-transparent"></div>
+                    <span class="badge-float absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-950/85 backdrop-blur-md text-purple-300 text-xs font-extrabold border border-purple-500/40 shadow-lg flex items-center space-x-1.5 z-10">
+                        <span class="relative flex h-2 w-2 mr-0.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-400"></span>
+                        </span>
+                        <span data-i18n="srv_card4_tag">Shifokorlar</span>
+                    </span>
+                    <span class="showcase-icon-badge text-purple-300">👨‍⚕️</span>
+                </div>
+
+                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between relative z-10">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-white group-hover:text-purple-300 transition-colors flex items-center justify-between" data-i18n="srv_card4_title">
+                            <span>Shifokorlar Kabinetlari</span>
+                            <span class="text-purple-400 text-sm transform transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </h3>
+                        <p class="text-slate-400 text-xs mt-2.5 leading-relaxed" data-i18n="srv_card4_desc">
+                            Bosh shifokor - Nevrolog Dr. Umarbek G'ulomov (1-xona) va malakali mutaxassislar qabuli.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                        <div>
+                            <span class="text-slate-400 font-medium block text-[11px]" data-i18n="srv_work_hours">Ish vaqti:</span>
+                            <span class="text-purple-300 font-extrabold font-mono text-sm">08:00 — 18:00</span>
+                        </div>
+                        <span class="showcase-action-pill px-3 py-1.5 rounded-xl bg-purple-950/90 border border-purple-500/40 text-purple-300 text-xs font-bold hover:bg-purple-900 transition flex items-center space-x-1 shadow-sm">
+                            <span>Qabulga</span>
+                            <span>&rarr;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Yandex Maps & Location Navigation Section -->
+    <section id="location" class="py-16 sm:py-20 relative bg-[#070b14] border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-widest px-3.5 py-1.5 bg-amber-950/80 border border-amber-800/80 rounded-full inline-flex items-center space-x-2">
+                    <span>📍</span>
+                    <span>Aniq Lokatsiya va Navigatsiya</span>
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-3">
+                    Klinikamiz Manzili va Yandex Navigatsiya
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-sm mt-2 max-w-xl mx-auto leading-relaxed">
+                    Yakkabog‘ shahar markazida, asosiy yo‘l bo‘yida joylashgan. Yandex Xarita orqali avtomobilda yoki piyoda eng qulay marshrutni chizib oling.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Left: Info & Big Navigation Buttons (5 cols) -->
+                <div class="lg:col-span-5 space-y-4">
+                    
+                    <div class="glass-panel rounded-3xl p-6 border border-slate-800 space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <span class="text-2xl mt-0.5">📍</span>
+                            <div>
+                                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Manzil:</div>
+                                <div class="text-sm font-extrabold text-white mt-0.5">
+                                    Qashqadaryo viloyati, Yakkabog‘ tumani, Jaychi MFY, Amir Temur ko‘chasi, 15-uy
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 pt-3 border-t border-slate-800/80">
+                            <span class="text-2xl mt-0.5">🏛️</span>
+                            <div>
+                                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Mo'ljal (Orientir):</div>
+                                <div class="text-sm font-semibold text-slate-200 mt-0.5">
+                                    Yakkabog‘ markazi, asosiy shahar trassasi bo‘yida
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 pt-3 border-t border-slate-800/80">
+                            <span class="text-2xl mt-0.5">⏰</span>
+                            <div>
+                                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Ish Vaqti:</div>
+                                <div class="text-sm font-semibold text-cyan-300 mt-0.5">
+                                    08:00 — 18:00 (Dushanba - Shanba)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 pt-3 border-t border-slate-800/80">
+                            <span class="text-2xl mt-0.5">📞</span>
+                            <div>
+                                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Ma'lumot va Qabul:</div>
+                                <a href="tel:+998755600303" class="text-base font-black text-emerald-400 hover:underline font-mono block mt-0.5">
+                                    +998 75 560 03 03
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Big Direct Navigation Actions -->
+                    <div class="space-y-3 pt-1">
+                        <a href="https://yandex.uz/maps/-/CXv5NBNK" target="_blank" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-red-600 via-amber-500 to-red-600 hover:from-red-500 hover:to-amber-400 text-white font-black text-sm sm:text-base shadow-2xl shadow-red-600/30 flex items-center justify-center space-x-3 transition transform hover:scale-[1.02] active:scale-[0.98]">
+                            <span class="text-xl">🚗</span>
+                            <span>YANDEX MAPS / NAVIGATORDA OCHISH</span>
+                        </a>
+
+                        <a href="https://yandex.uz/maps/-/CXv5NBNK" target="_blank" class="w-full py-3.5 px-5 rounded-2xl bg-slate-900 border border-slate-700 hover:border-yellow-500 text-yellow-400 font-bold text-xs sm:text-sm flex items-center justify-center space-x-2 transition shadow-lg">
+                            <span>🚕</span>
+                            <span>Yandex Go (Taksi chaqirish uchun marshrut)</span>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Right: Interactive Yandex Map Embed (7 cols) -->
+                <div class="lg:col-span-7">
+                    <div class="relative glass-panel rounded-3xl p-2.5 border-2 border-cyan-500/40 shadow-2xl overflow-hidden group">
+                        <iframe src="https://yandex.uz/map-widget/v1/?ll=66.712830%2C38.969970&z=17&pt=66.712830,38.969970,pm2rdm" width="100%" height="420" frameborder="0" allowfullscreen="true" class="rounded-2xl w-full"></iframe>
+                        
+                        <a href="https://yandex.uz/maps/-/CXv5NBNK" target="_blank" class="absolute bottom-6 right-6 px-4 py-2.5 bg-slate-950/90 hover:bg-red-600 text-white font-bold text-xs rounded-xl border border-slate-700 transition flex items-center space-x-1.5 shadow-2xl">
+                            <span>↗ Katta xaritada ochish</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Aloqa -->
+    <footer id="contact" class="bg-slate-950 border-t border-slate-900 pt-12 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-900">
+                
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-3xl">🧠</span>
+                        <div>
+                            <span class="text-xl font-black text-white">CEREBRO MED</span>
+                            <span class="text-xs block text-cyan-400 font-bold uppercase" data-i18n="brand_subtitle">UMARBEK XK</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-3 max-w-md leading-relaxed" data-i18n="brand_clinic_type">
+                        Bosh miya qon aylanishi, insult reabilitatsiyasi, EEG va asab tizimi kasalliklarini davolovchi klinika.
+                    </p>
+                    <div class="mt-3 text-xs text-slate-500 font-mono">
+                        STIR: 310833334 | Davlat litsenziyasi: № 152480 (SSV)
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs sm:text-sm font-extrabold text-white uppercase tracking-wider mb-3" data-i18n="nav_services">Tezkor Sahifalar</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li><a href="#services" class="hover:text-cyan-400 transition" data-i18n="nav_services">Bo'limlar va Xizmatlar</a></li>
+                        <li><a href="#license" class="hover:text-cyan-400 transition" data-i18n="nav_license">Davlat Litsenziyasi</a></li>
+                        <li><a href="#live-board" class="hover:text-cyan-400 transition text-cyan-300 font-bold" data-i18n="nav_tv">Jonli Tablo</a></li>
+                        <li><a href="#location" class="hover:text-cyan-400 transition text-amber-300">Yandex Navigatsiya</a></li>
+                        <li><a href="/tv" target="_blank" class="hover:text-cyan-400 transition text-slate-400">Smart TV Katta Ekran</a></li>
+                        <li><a href="/admin" target="_blank" class="hover:text-cyan-400 transition text-amber-400 font-semibold" data-i18n="nav_admin">Admin Paneli (admin/123)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs sm:text-sm font-extrabold text-white uppercase tracking-wider mb-3" data-i18n="nav_contact">Aloqa va Manzil</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li class="flex items-start space-x-2">
+                            <span>📍</span>
+                            <a href="https://yandex.uz/maps/-/CXv5NBNK" target="_blank" class="hover:text-cyan-400 transition">
+                                Qashqadaryo viloyati, Yakkabog‘ t., Jaychi MFY, Amir Temur ko‘chasi, 15-uy (Yandex Xarita)
+                            </a>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span>📞</span>
+                            <a href="tel:+998755600303" class="text-cyan-400 font-semibold hover:underline">+998 75 560 03 03</a>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span>⏰</span>
+                            <span>08:00 — 18:00 (Dushanba - Shanba)</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <div>
+                    &copy; 2026 "CEREBRO MED UMARBEK" XUSUSIY KORXONASI. Barcha huquqlar himoyalangan.
+                </div>
+                <div>
+                    O‘zbekiston Respublikasi Sog‘liqni Saqlash Vazirligi nazorati ostida.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-menu-drawer');
+            if (drawer) drawer.classList.toggle('hidden');
+        }
+    </script>
+    <script src="/static/js/tilt.js?v=6.0"></script>
+    <script src="/static/js/queue_widget.js?v=5.0"></script>
+</body>
+</html>

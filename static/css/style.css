@@ -1,0 +1,306 @@
+/* CEREBRO MED UMARBEK - Custom Styles */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+    --bg-dark: #0a0f1d;
+    --card-bg: rgba(15, 23, 42, 0.75);
+    --cyan-glow: #06b6d4;
+    --blue-glow: #3b82f6;
+    --green-glow: #10b981;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-dark);
+    color: #f1f5f9;
+    overflow-x: hidden;
+}
+
+.mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Glassmorphism */
+.glass-panel {
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-glow {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 0 0 20px rgba(59, 130, 246, 0.15);
+}
+
+.glass-nav {
+    background: rgba(10, 15, 29, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 3D Tilt Card */
+.tilt-card-container {
+    perspective: 1000px;
+}
+
+.tilt-card {
+    transition: transform 0.15s ease-out, box-shadow 0.2s ease;
+    transform-style: preserve-3d;
+}
+
+/* Neon Glows */
+.text-glow-cyan {
+    text-shadow: 0 0 12px rgba(6, 182, 212, 0.7), 0 0 24px rgba(6, 182, 212, 0.4);
+}
+
+.text-glow-blue {
+    text-shadow: 0 0 16px rgba(59, 130, 246, 0.8), 0 0 32px rgba(59, 130, 246, 0.5);
+}
+
+.text-glow-green {
+    text-shadow: 0 0 12px rgba(16, 185, 129, 0.7), 0 0 24px rgba(16, 185, 129, 0.4);
+}
+
+.box-glow-cyan {
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.35);
+}
+
+.box-glow-blue {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.45);
+}
+
+/* TV Call Pulse Animation */
+@keyframes tvNeonPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        border-color: rgba(59, 130, 246, 0.5);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 80px rgba(59, 130, 246, 0.95), 0 0 120px rgba(6, 182, 212, 0.6);
+        border-color: #38bdf8;
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        border-color: rgba(59, 130, 246, 0.5);
+    }
+}
+
+.tv-called-pulse {
+    animation: tvNeonPulse 1.2s ease-in-out 3;
+}
+
+/* Rotating Logo */
+@keyframes rotateHex {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.rotate-hex {
+    animation: rotateHex 20s linear infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0a0f1d;
+}
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+}
+
+/* ========================================================
+   PREMIUM SHOWCASE VITRINA CARDS (Next-Gen 3D & Spotlight)
+   ======================================================== */
+
+.showcase-card {
+    position: relative;
+    border-radius: 1.75rem; /* 28px */
+    background: #0a1124;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+/* Staggered Scroll Entrance */
+.showcase-card.showcase-card-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+.showcase-card:nth-child(1) { transition-delay: 0.05s; }
+.showcase-card:nth-child(2) { transition-delay: 0.15s; }
+.showcase-card:nth-child(3) { transition-delay: 0.25s; }
+.showcase-card:nth-child(4) { transition-delay: 0.35s; }
+
+/* Dynamic Spotlight Glow follower */
+.showcase-spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+        450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--spotlight-color, rgba(6, 182, 212, 0.25)),
+        transparent 55%
+    );
+    z-index: 12;
+}
+.showcase-card:hover .showcase-spotlight {
+    opacity: 1;
+}
+
+/* Card-specific color themes */
+.card-theme-cyan {
+    --spotlight-color: rgba(6, 182, 212, 0.3);
+    --border-hover: rgba(6, 182, 212, 0.8);
+    --shadow-hover: 0 25px 50px -15px rgba(6, 182, 212, 0.38), 0 0 35px rgba(6, 182, 212, 0.18);
+}
+.card-theme-blue {
+    --spotlight-color: rgba(59, 130, 246, 0.3);
+    --border-hover: rgba(59, 130, 246, 0.8);
+    --shadow-hover: 0 25px 50px -15px rgba(59, 130, 246, 0.38), 0 0 35px rgba(59, 130, 246, 0.18);
+}
+.card-theme-emerald {
+    --spotlight-color: rgba(16, 185, 129, 0.3);
+    --border-hover: rgba(16, 185, 129, 0.8);
+    --shadow-hover: 0 25px 50px -15px rgba(16, 185, 129, 0.38), 0 0 35px rgba(16, 185, 129, 0.18);
+}
+.card-theme-purple {
+    --spotlight-color: rgba(168, 85, 247, 0.3);
+    --border-hover: rgba(168, 85, 247, 0.8);
+    --shadow-hover: 0 25px 50px -15px rgba(168, 85, 247, 0.38), 0 0 35px rgba(168, 85, 247, 0.18);
+}
+
+.showcase-card:hover {
+    border-color: var(--border-hover) !important;
+    box-shadow: var(--shadow-hover) !important;
+}
+
+/* Ambient Outer Glow Layer behind each card */
+.showcase-glow-orb {
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, var(--border-hover, rgba(6, 182, 212, 0.5)), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+.showcase-card:hover .showcase-glow-orb {
+    opacity: 0.35;
+}
+
+/* Image Wrap & Smooth Parallax Zoom */
+.showcase-img-box {
+    position: relative;
+    height: 12.5rem; /* 200px */
+    overflow: hidden;
+    z-index: 2;
+}
+.showcase-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+}
+.showcase-card:hover .showcase-img-box img {
+    transform: scale(1.08);
+    filter: brightness(1.08) contrast(1.05);
+}
+
+/* Floating Emoji Icon with Neon Aura */
+.showcase-icon-badge {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 9999px;
+    background: rgba(10, 15, 29, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s ease,
+                background-color 0.4s ease,
+                box-shadow 0.4s ease;
+    z-index: 15;
+}
+.showcase-card:hover .showcase-icon-badge {
+    transform: scale(1.15) rotate(8deg);
+    border-color: var(--border-hover);
+    box-shadow: 0 0 16px var(--spotlight-color);
+}
+
+/* Subtle Shimmer Sheen */
+.showcase-sheen {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        60deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.04) 45%,
+        rgba(255, 255, 255, 0.16) 50%,
+        rgba(255, 255, 255, 0.04) 55%,
+        transparent 65%
+    );
+    transform: rotate(-25deg) translateY(-120%);
+    transition: transform 0.85s ease-out;
+    pointer-events: none;
+    z-index: 14;
+}
+.showcase-card:hover .showcase-sheen {
+    transform: rotate(-25deg) translateY(120%);
+}
+
+/* Action pill that appears on hover */
+.showcase-action-pill {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(2px);
+    opacity: 0.85;
+}
+.showcase-card:hover .showcase-action-pill {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Float Badge Animation */
+@keyframes softBadgeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+.badge-float {
+    animation: softBadgeFloat 3s ease-in-out infinite;
+}
+
