@@ -24,6 +24,6 @@ jobs:
             --exclude='venv' \
             ./ /home/Zafar/cer/
 
-      - name: Restart Cerebro Pod containers
+      - name: Restart Cerebro Pod
         run: |
-          podman restart cerebro-pod-cer-app cerebro-pod-cer-nginx
+          podman pod restart cerebro-pod || podman pod start cerebro-pod
