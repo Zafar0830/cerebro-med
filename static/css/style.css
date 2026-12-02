@@ -16,16 +16,29 @@ body {
     overflow-x: hidden;
 }
 
-/* Hero accent text: keep a visible color fallback and a safe gradient clip */
+/* Hero accent text - keep a solid, guaranteed-visible fallback */
 .hero-gradient-text {
     display: block;
     width: fit-content;
     max-width: 100%;
-    color: #22d3ee;
-    background: linear-gradient(90deg, #22d3ee 0%, #60a5fa 55%, #a5b4fc 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #38bdf8 !important;
+    background: none !important;
+    -webkit-text-fill-color: #38bdf8 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+.hero-title-text {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 1), 0 1px 3px rgba(0, 0, 0, 1);
+}
+
+.hero-description-text {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 1), 0 1px 3px rgba(0, 0, 0, 1);
 }
 
 .mono {
