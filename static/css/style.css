@@ -16,6 +16,18 @@ body {
     overflow-x: hidden;
 }
 
+/* Hero accent text: keep a visible color fallback and a safe gradient clip */
+.hero-gradient-text {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    color: #22d3ee;
+    background: linear-gradient(90deg, #22d3ee 0%, #60a5fa 55%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
 .mono {
     font-family: 'JetBrains Mono', monospace;
 }
@@ -303,4 +315,3 @@ body {
 .badge-float {
     animation: softBadgeFloat 3s ease-in-out infinite;
 }
-
