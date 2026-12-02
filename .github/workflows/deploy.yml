@@ -1,0 +1,29 @@
+name: Deploy Cerebro Med
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync files to /home/Zafar/cer (preserving database)
+        run: |
+          rsync -av --delete \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='cerebro_med.db' \
+            --exclude='*.db' \
+            --exclude='.env' \
+            --exclude='__pycache__' \
+            --exclude='venv' \
+            ./ /home/Zafar/cer/
+
+      - name: Restart Cerebro Pod containers
+        run: |
+          podman restart cerebro-pod-cer-app cerebro-pod-cer-nginx
